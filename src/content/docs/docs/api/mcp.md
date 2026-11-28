@@ -25,11 +25,17 @@ DeskRadio（工位电台）的「AI 接入」启动的本地 MCP server 把应�
 
 ```json
 {
-  "content": [{ "type": "text", "text": "<紧凑 JSON>" }],
+  "content": [
+    { "type": "text", "text": "<紧凑 JSON>" },
+    { "type": "image", "data": "<base64>", "mimeType": "image/jpeg" }
+  ],
   "structuredContent": { "ok": true, "data": { } },
   "isError": false
 }
 ```
+
+`live{action:"get_frame"}` 会额外返回一条 MCP `image` content（JPEG 的纯 base64）；其它工具只有 `text`。
+图片不重复放进 `structuredContent`，那里只保留 `source` / `width` / `height` / `capturedAt` 等元数据。
 
 业务失败时 `isError` 为 `true`，`structuredContent.error` 给出结构化错误码：
 
@@ -67,7 +73,7 @@ DeskRadio（工位电台）的「AI 接入」启动的本地 MCP server 把应�
 | 域 | action |
 | --- | --- |
 | `app` | status、refresh_rooms、reveal_window、permission |
-| `live` | get_context、query_danmaku、query_transcript、get_stats、stt_status、stt_start、stt_stop、audio_play、audio_stop、watch_start、watch_collect、watch_digest、watch_status、watch_stop、watch_list、watch_senders |
+| `live` | get_context、get_frame、query_danmaku、query_transcript、get_stats、stt_status、stt_start、stt_stop、audio_play、audio_stop、watch_start、watch_collect、watch_digest、watch_status、watch_stop、watch_list、watch_senders |
 | `room` | list、search、get、live_status、follow_lives、join、leave |
 | `danmaku` | get_emoticons、send、send_emoticon、like、auto_send_start、auto_send_stop、auto_like_start、auto_like_stop、auto_status、template_list、template_save、template_delete |
 | `gift` | list、bag、send |
@@ -97,6 +103,7 @@ DeskRadio（工位电台）的「AI 接入」启动的本地 MCP server 把应�
 | action | 风险 | 参数 | 说明 |
 | --- | --- | --- | --- |
 | `get_context` | read | `danmakuLimit`(1-300, 默认 40)、`giftLimit`(0-200, 默认 20)、`includeActivity`(默认 false)、`includeEmoticons`(默认 false)、`includeTranscript`(默认 false)、`transcriptLimit`(1-300, 默认 30) | 直播间全貌：房间/标题/开播时长/人气/在线/看过/点赞/弹幕速率 + 最近弹幕 + 礼物聚合 + TOP 发言者；纯表情默认过滤，开启后带 `type=emoticon`；`includeTranscript` 时附带 `recentTranscripts` |
+| `get_frame` | read | `roomId`、`maxWidth`(320-1920, 默认 1280)、`fallbackToKeyframe`(默认 true) | 抓取直播间当前画面，作为 MCP `image` content 返回 JPEG。不传 `roomId` 用当前直播间；传 `roomId` 可抓任意在播房间，不切换当前直播间。实时抓帧依赖本机弹幕窗/主窗，通常延迟 1–3 秒；失败时默认回退到 B 站每 5 分钟更新的关键帧（`data.source=keyframe`、`data.stale=true`，`ageSecs` 给出快照年龄）。一次实时抓帧会临时拉一路视频流，约几秒、数 MB 流量 |
 | `query_danmaku` | read | `keyword`、`limit`(1-300, 默认 50)、`roomId`、`seconds`(3-60, 默认 8)、`includeEmoticons`(默认 false) | 不带 `roomId` 时检索当前房间缓冲；带 `roomId` 时对任意直播间做 3–60 秒临时只读采样；纯表情默认过滤，开启后带 `type=emoticon` |
 | `query_transcript` | read | `keyword`、`limit`(1-300, 默认 50)、`since`(Unix 秒) | 检索当前房间语音识别（STT）产生的字幕片段（`text`/`audioTsMs`/`epoch`/`timestamp`）。字幕只在 STT 运行期间于内存累积（最多 500 条 / 5 万字），切换房间或退出应用即清空；只支持当前正在收听的房间，后台房间没有音频源 |
 | `get_stats` | read | — | 只返回实时指标，不含弹幕正文 |

@@ -275,10 +275,12 @@ const settings = await tauriCommands.settings.get()
 
 ## AI 命令 (`ai`)
 
-「AI 接入」页使用的管理命令。外部 AI 客户端走的是本地 MCP 通道
+「AI 接入」页使用的管理命令，以及 AI 抓帧时前端与 Rust 之间的两个内部回调。
+外部 AI 客户端走的是本地 MCP 通道
 （见 [MCP 工具参考](/DeskRadio-Docs/docs/api/mcp/)），最终进调度入口 `ai::dispatch::call_tool`，
 权限与 AI 日志对两者一致。工具清单与调用记录不走前端，记在 AI 专用日志
-`ai.log`（与主应用日志同目录）。
+`ai.log`（与主应用日志同目录）。`ai_submit_live_frame` / `ai_live_frame_failed`
+只由应用自己的抓帧 hook 调用，不对外暴露。
 
 | 命令 | 参数 | 返回 | 说明 |
 | --- | --- | --- | --- |
@@ -290,6 +292,8 @@ const settings = await tauriCommands.settings.get()
 | `ai_memory_set` | `scope, roomId?, content` | `MemoryEntry` | 覆盖写入直播记忆，返回写入后的条目 |
 | `ai_memory_delete` | `scope, roomId?` | `boolean` | 删除直播记忆，返回是否实际删除 |
 | `ai_confirm_response` | `id, approved` | `boolean` | 回应确认请求；返回 false 表示该请求已超时失效 |
+| `ai_submit_live_frame` | `requestId, imageBase64, width, height` | `boolean` | 前端隐藏 video 解码完成后回传 JPEG（纯 base64，无 data URL 前缀）；返回 false 表示抓帧请求已超时失效 |
+| `ai_live_frame_failed` | `requestId, error` | `boolean` | 前端抓帧失败时回传原因，唤醒 Rust 侧走关键帧回退 |
 | `ai_mcp_status` | — | `McpStatus` | MCP 服务状态（`running`/`port`/`endpoint`/`error`） |
 | `ai_mcp_start` | — | `McpStatus` | 启动 MCP 服务 |
 | `ai_mcp_stop` | — | `McpStatus` | 停止 MCP 服务 |

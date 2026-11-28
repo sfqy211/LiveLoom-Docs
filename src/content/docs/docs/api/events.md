@@ -234,9 +234,14 @@ interface SttModelDownloadEvent {
 | `ai-confirm-request` | `{ id, tool, title, message, risk }` | AI 请求执行需确认的操作，主窗口弹确认框；用户决定后经 `ai_confirm_response` 回传 |
 | `ai-permission-changed` | `"confirmAll" \| "autonomous" \| "full"` | 权限模式变更，界面同步按钮状态 |
 | `ai-navigate` | `{ path }` | 请求主窗口跳到指定路由（如 `/listen/video/{bvid}` 打开视频播放页） |
+| `live-frame-request` | `{ requestId, proxyUrl, maxWidth, timeoutMs }` | Rust → 弹幕窗（没有弹幕窗时发主窗）：`live.get_frame` 请求前端用隐藏 video 抓一帧；失败经 `ai_live_frame_failed` 回传，成功经 `ai_submit_live_frame` 回传 |
 
 `ai-confirm-request` 的 `id` 是关联键：Rust 侧等待用户决定，超时（55 秒）后该 id
 失效，`ai_confirm_response` 会返回 `false`。
+
+`live-frame-request` 的 `requestId` 同理：Rust 侧最多等 15 秒（前端自检超时 12 秒），
+超时后 id 失效，两个抓帧回传命令都会返回 `false`。`proxyUrl` 是本地
+`/live-video` 代理地址，只在这次抓帧期间有效。
 
 ## 视频弹幕窗口事件
 
@@ -267,5 +272,6 @@ interface SttModelDownloadEvent {
 | `ai-confirm-request` | Rust → 主窗口 | `ai/dispatch.rs` |
 | `ai-permission-changed` | Rust → 前端 | `ai/commands.rs` |
 | `ai-navigate` | Rust → 主窗口 | `ai/tools/video.rs` |
+| `live-frame-request` | Rust → 弹幕窗口 / 主窗口 | `ai/tools/live.rs` |
 | `video-playback` | Rust → 视频弹幕窗口 | `commands/video_window.rs` |
 | `video-playback-control` | Rust → 主窗口 | `commands/video_window.rs` |
