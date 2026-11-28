@@ -1,34 +1,35 @@
 {
-  "name": "deskradio-docs",
+  "name": "liveloom-docs",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
-  "engines": {
-    "node": ">=22.22.3"
-  },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check:astro": "astro check"
+    "docusaurus": "docusaurus",
+    "start": "docusaurus start",
+    "dev": "docusaurus start",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve",
+    "clear": "docusaurus clear",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.0",
-    "@astrojs/mdx": "^8.0.0",
-    "@astrojs/sitemap": "^3.7.3",
-    "@astrojs/starlight": "^0.43.1",
-    "astro": "^7.3.1",
-    "astro-mermaid": "^2.2.0",
-    "mdast-util-to-string": "^4.0.0",
-    "mermaid": "^12.3.0",
-    "reading-time": "^1.5.0",
-    "sharp": "^0.35.3"
+    "@docusaurus/core": "^3.10.2",
+    "@docusaurus/plugin-content-docs": "^3.10.2",
+    "@docusaurus/preset-classic": "^3.10.2",
+    "@mdx-js/react": "^3.1.0",
+    "clsx": "^2.1.1",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "typescript": "^5.9.3"
+    "@docusaurus/module-type-aliases": "^3.10.2",
+    "@docusaurus/tsconfig": "^3.10.2",
+    "@docusaurus/types": "^3.10.2",
+    "@types/react": "^18.3.0",
+    "typescript": "~5.9.3",
+    "@types/react-dom": "^18.3.0"
   },
-  "overrides": {
-    "yaml": ">=2.8.3"
+  "engines": {
+    "node": ">=20.0"
   }
 }

@@ -1,20 +1,42 @@
-# DeskRadio 文档
+# LiveLoom 文档
 
-工位电台的使用指南、架构说明和 API 参考。站点使用 Astro 与 Starlight，文档正文在 `src/content/docs/docs/`，侧栏配置在 `astro.config.ts`，深浅色主题在 `src/assets/styles/starlight.css`。
+LiveLoom 生态的统一文档站：DeskRadio（单机弹幕软件）、LiveLoom Web（网页平台）、LiveLoom Recorder（录制节点）与 DanmakuKit（共享内核）。
+
+站点使用 Docusaurus 3 + React，四个 docs 实例分别挂载在 `/deskradio/`、`/liveloom/`、`/recorder/` 与 `/danmaku-kit/`。
 
 ## 本地开发
 
-使用 Node.js 24，运行以下命令：
+使用 Node.js 24：
 
 ```bash
 npm ci
-npm run dev
-npm run build
-npm run check:astro
+npm run dev      # http://localhost:3000/LiveLoom-Docs/
+npm run build    # 静态产物在 build/
+npm run typecheck
 ```
 
-预览地址为 `http://localhost:4321/DeskRadio-Docs/docs/`，静态产物位于 `dist/`。
+## 目录
+
+```text
+docs/
+├── deskradio/        # DeskRadio 使用、架构与 API
+├── liveloom/         # 网页平台（占位）
+├── recorder/         # 录制节点（占位）
+└── danmaku-kit/      # 协议、Rust/React API、共享契约
+sidebars/             # 每个 docs 实例的侧栏
+src/pages/index.tsx   # 生态首页
+```
 
 ## 部署
 
-此项目的 GitHub Pages 工作流面向 `sfqy211/DeskRadio-Docs`。将该仓库的 Pages 构建源设为 GitHub Actions 后，推送 `main` 会构建并部署。先部署文档站，再发布桌面端官网的旧路径跳转。
+推送到 `main` 后由 `.github/workflows/deploy.yml` 构建并发布到 GitHub Pages：
+
+```text
+https://sfqy211.github.io/LiveLoom-Docs/
+```
+
+仓库 Pages 的构建源需要设为 GitHub Actions。
+
+## 许可
+
+文档内容沿用 DeskRadio 的 AGPL-3.0 许可；站点依赖许可见 `THIRD_PARTY_NOTICES.md`。

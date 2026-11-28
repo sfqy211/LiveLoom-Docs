@@ -1,6 +1,8 @@
 # Third-party notices
 
-DeskRadio documentation is licensed under AGPL-3.0. The site also uses the following projects:
+LiveLoom documentation is licensed under AGPL-3.0. The site uses the following projects:
 
-- [Astro](https://github.com/withastro/astro) and [Starlight](https://github.com/withastro/starlight), MIT.
-- [astro-mermaid](https://github.com/joesaby/astro-mermaid) and [Mermaid](https://github.com/mermaid-js/mermaid), MIT.
+- [Docusaurus](https://github.com/facebook/docusaurus), MIT.
+- [React](https://github.com/facebook/react), MIT.
+- [Infima](https://github.com/facebookincubator/infima), MIT.
+- [Prism](https://github.com/PrismJS/prism), MIT.
