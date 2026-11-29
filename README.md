@@ -1,8 +1,8 @@
 # LiveLoom 文档
 
-LiveLoom 生态的统一文档站：DeskRadio（单机弹幕软件）、LiveLoom Web（网页平台）、LiveLoom Recorder（录制节点）与 DanmakuKit（共享内核）。
+LiveLoom 生态的统一文档站：DeskRadio（单机弹幕软件）、LiveLoom（当前 Vue + .NET 网页平台，重构中）与 DanmakuKit（共享内核）。
 
-站点使用 Docusaurus 3 + React，四个 docs 实例分别挂载在 `/deskradio/`、`/liveloom/`、`/recorder/` 与 `/danmaku-kit/`。
+站点使用 Docusaurus 3 + React，三个 docs 实例分别挂载在 `/deskradio/`、`/liveloom/` 与 `/danmaku-kit/`；录制节点作为 LiveLoom 的后续规划页。
 
 ## 本地开发
 
@@ -20,11 +20,11 @@ npm run typecheck
 ```text
 docs/
 ├── deskradio/        # DeskRadio 使用、架构与 API
-├── liveloom/         # 网页平台（占位）
-├── recorder/         # 录制节点（占位）
+├── liveloom/         # LiveLoom 当前 Vue + .NET 实现与重构记录
 └── danmaku-kit/      # 协议、Rust/React API、共享契约
 sidebars/             # 每个 docs 实例的侧栏
 src/pages/index.tsx   # 生态首页
+static/media/         # 产品截图、演示 GIF 与视频
 ```
 
 ## 部署

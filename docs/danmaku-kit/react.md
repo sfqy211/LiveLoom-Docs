@@ -3,6 +3,8 @@ title: React 组件
 sidebar_position: 2
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 `@danmaku-kit/ui` 提供平台无关的弹幕展示组件与显示规则。React 19 与 React DOM 19 作为 peer dependency，由调用方提供。
 
 ## 安装与样式
@@ -22,6 +24,17 @@ import "@danmaku-kit/ui/styles.css";
 - `InlineEmotText` 与 `isEmoticonOnlyContent`：最长表情 token 优先、原始图片尺寸、image / text / hidden 三种模式。
 - `MedalBadge`：七档等级色、未点亮状态与字号缩放。
 - `DanmakuImage`：默认浏览器 `<img>`；可通过 `imageComponent` 注入宿主图片组件。
+
+<figure className="doc-figure">
+  <img
+    src={useBaseUrl('/media/danmaku-kit/message-render.webp')}
+    alt="DanmakuMessageItem 渲染的弹幕：送礼与开通舰长的金额胶囊、粉丝牌和不同颜色的用户名"
+    width="1040"
+    height="620"
+    loading="lazy"
+  />
+  <figcaption><code>DanmakuMessageItem</code> 实际渲染的弹幕：金额胶囊、粉丝牌与用户名颜色（开发版本截图）。</figcaption>
+</figure>
 
 ## 显示规则
 

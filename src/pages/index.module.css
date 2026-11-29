@@ -132,7 +132,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -246,7 +246,7 @@
 
 .diagramRow {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
@@ -258,6 +258,70 @@
   color: var(--ll-muted);
   font-size: 0.75rem;
   text-align: center;
+}
+
+.showcase {
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--ll-border);
+}
+
+.showcaseHead {
+  max-width: 720px;
+  margin-bottom: 1.6rem;
+}
+
+.showcaseGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.showcaseFigure,
+.showcaseWide {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ll-border);
+  border-radius: 16px;
+  background: var(--ll-card);
+}
+
+.showcaseFigure img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.showcaseFigure figcaption,
+.showcaseWide figcaption {
+  padding: 0.75rem 0.9rem;
+  border-top: 1px solid var(--ll-border);
+  color: var(--ll-muted);
+  font-size: 0.78rem;
+}
+
+.showcaseWide {
+  width: min(760px, 100%);
+  margin: 1rem auto 0;
+}
+
+.showcaseWide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 980px) {
+  .grid,
+  .showcaseGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .showcaseFigure img {
+    height: 200px;
+  }
 }
 
 @media (max-width: 760px) {

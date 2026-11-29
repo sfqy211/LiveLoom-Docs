@@ -5,7 +5,20 @@ sidebar_position: 0
 description: LiveLoom 生态的共享内核：Bilibili 协议、事件模型、React 弹幕组件与共享契约。
 ---
 
-DanmakuKit 是 LiveLoom 生态的共享内核，供 DeskRadio、LiveLoom Web、LiveLoom Recorder 与 LiveLoom Docs 共同使用。协议解析、事件模型和弹幕渲染只有一份实现。
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+DanmakuKit 是 LiveLoom 生态的共享内核，供 DeskRadio、LiveLoom 与 LiveLoom Docs 共同使用；规划中的 LiveLoom Recorder 也会复用同一份实现。协议解析、事件模型和弹幕渲染只有一份实现。
+
+<figure className="doc-figure">
+  <img
+    src={useBaseUrl('/media/danmaku-kit/message-render.webp')}
+    alt="DanmakuMessageItem 渲染的弹幕：送礼与开通舰长的金额胶囊、粉丝牌和不同颜色的用户名"
+    width="1040"
+    height="620"
+    loading="lazy"
+  />
+  <figcaption><code>DanmakuMessageItem</code> 实际渲染的弹幕：金额胶囊、粉丝牌与用户名颜色（开发版本截图）。</figcaption>
+</figure>
 
 ## 包
 
@@ -17,7 +30,7 @@ DanmakuKit 是 LiveLoom 生态的共享内核，供 DeskRadio、LiveLoom Web、L
 ## 在生态中的位置
 
 - **DeskRadio** 通过固定 Git 修订使用 Rust crate，通过本地 `file:` 依赖使用 React 包。
-- **LiveLoom Web** 与 **LiveLoom Recorder** 使用同一个 Rust crate；Recorder 的本地 UI 也复用 React 包。
+- **LiveLoom** 与规划中的 **LiveLoom Recorder** 使用同一个 Rust crate；Recorder 的本地 UI 也复用 React 包。
 - **LiveLoom Docs** 维护协议、事件模型和 API 说明。
 
 ## 快速安装

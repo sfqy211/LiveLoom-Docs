@@ -33,7 +33,7 @@ const config: Config = {
           path: 'docs/danmaku-kit',
           routeBasePath: 'danmaku-kit',
           sidebarPath: './sidebars/danmaku-kit.ts',
-          editUrl: 'https://github.com/sfqy211/LiveLoom-Docs/edit/main/docs/danmaku-kit/',
+          editUrl: 'https://github.com/sfqy211/LiveLoom-Docs/edit/main/',
         },
         blog: false,
         theme: {
@@ -51,7 +51,7 @@ const config: Config = {
         path: 'docs/deskradio',
         routeBasePath: 'deskradio',
         sidebarPath: './sidebars/deskradio.ts',
-        editUrl: 'https://github.com/sfqy211/LiveLoom-Docs/edit/main/docs/deskradio/',
+        editUrl: 'https://github.com/sfqy211/LiveLoom-Docs/edit/main/',
       },
     ],
     [
@@ -61,17 +61,7 @@ const config: Config = {
         path: 'docs/liveloom',
         routeBasePath: 'liveloom',
         sidebarPath: './sidebars/liveloom.ts',
-        editUrl: 'https://github.com/sfqy211/LiveLoom-Docs/edit/main/docs/liveloom/',
-      },
-    ],
-    [
-      '@docusaurus/plugin-content-docs',
-      {
-        id: 'recorder',
-        path: 'docs/recorder',
-        routeBasePath: 'recorder',
-        sidebarPath: './sidebars/recorder.ts',
-        editUrl: 'https://github.com/sfqy211/LiveLoom-Docs/edit/main/docs/recorder/',
+        editUrl: 'https://github.com/sfqy211/LiveLoom-Docs/edit/main/',
       },
     ],
   ],
@@ -85,7 +75,7 @@ const config: Config = {
         indexDocs: true,
         indexBlog: false,
         indexPages: true,
-        docsRouteBasePath: ['/deskradio', '/liveloom', '/recorder', '/danmaku-kit'],
+        docsRouteBasePath: ['/deskradio', '/liveloom', '/danmaku-kit'],
       },
     ],
   ],
@@ -100,8 +90,7 @@ const config: Config = {
       },
       items: [
         {to: '/deskradio/', label: 'DeskRadio', position: 'left'},
-        {to: '/liveloom/', label: 'LiveLoom Web', position: 'left'},
-        {to: '/recorder/', label: 'Recorder', position: 'left'},
+        {to: '/liveloom/', label: 'LiveLoom', position: 'left'},
         {to: '/danmaku-kit/', label: 'DanmakuKit', position: 'left'},
         {
           href: 'https://github.com/sfqy211',
@@ -117,8 +106,7 @@ const config: Config = {
           title: '产品',
           items: [
             {label: 'DeskRadio', to: '/deskradio/'},
-            {label: 'LiveLoom Web', to: '/liveloom/'},
-            {label: 'LiveLoom Recorder', to: '/recorder/'},
+            {label: 'LiveLoom', to: '/liveloom/'},
           ],
         },
         {

@@ -2,6 +2,9 @@
 title: "弹幕收发"
 sidebar_position: 7
 ---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 弹幕是DeskRadio（工位电台）的核心功能。本章介绍如何发送与接收弹幕。
 
 ## 实时接收
@@ -16,6 +19,17 @@ sidebar_position: 7
 - **点赞**：`LIKE_INFO_V3_CLICK` 与总点赞数
 - **直播状态**：`LIVE` / `PREPARING` 开播与下播提示、开播时长、在线人数、累计看过人数
 - **标题变更**：主播直播中修改标题，弹幕窗标题栏即时跟随
+
+<figure className="doc-figure doc-figure--portrait">
+  <img
+    src={useBaseUrl('/media/deskradio/danmaku-panel.webp')}
+    alt="DeskRadio 弹幕窗：礼物栏显示醒目留言、礼物与上舰消息，弹幕栏显示带粉丝牌和昵称颜色的弹幕"
+    width="1040"
+    height="1520"
+    loading="lazy"
+  />
+  <figcaption>弹幕窗中的消息展示：醒目留言（SC）保留独立卡片，礼物与上舰排在礼物栏，普通弹幕带粉丝牌与昵称颜色（开发版本截图）。</figcaption>
+</figure>
 
 ## 发送弹幕
 

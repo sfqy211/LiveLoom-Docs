@@ -2,6 +2,9 @@
 title: "听视频"
 sidebar_position: 10
 ---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 把视频的声音留在耳边，把桌面留给手头的事。DeskRadio（工位电台）可以把 B 站视频当音乐听，按分 P、合集或列表接着听，并显示视频原有字幕与评论。
 
 点击左侧导航的「视频」进入。页面是一个「收藏」列表，标题右侧有「刷新」按钮；列表第一行是「稍后再看」，后面依次是当前账号创建的收藏夹。每行显示名称与视频数。
@@ -37,6 +40,29 @@ https://www.bilibili.com/video/BV1GJ411x7h7/
 右上角的「列表 / 封面」切换两种显示方式：列表是紧凑的文字行；封面模式用大卡片完整展示视频封面，鼠标悬停出现「播放」与「弹幕模式」按钮，点卡片任意位置也能播放。选择会被记住，收藏夹与稍后再看共用同一个偏好。
 
 匿名模式下列表为空，需要先登录。这两个入口都只用于浏览和播放——需要添加、移除视频或整理收藏夹时，请在 B 站完成操作，再回到工位电台刷新列表。
+
+<div className="doc-media-row">
+  <figure className="doc-figure">
+    <img
+      src={useBaseUrl('/media/deskradio/listen-favorites.webp')}
+      alt="DeskRadio「听视频」收藏夹内容页：共 6 个视频，列表显示封面、标题、UP 主与时长"
+      width="1400"
+      height="788"
+      loading="lazy"
+    />
+    <figcaption>收藏夹内容页：共 6 个视频，点某一行或「播放全部」把列表加入播放队列（开发版本截图）。</figcaption>
+  </figure>
+  <figure className="doc-figure">
+    <img
+      src={useBaseUrl('/media/deskradio/video-player.webp')}
+      alt="DeskRadio 听视频播放页：左侧封面、右侧随播放高亮的字幕和底部播放控制"
+      width="1400"
+      height="788"
+      loading="lazy"
+    />
+    <figcaption>播放页：封面、字幕阅读区与底部播放控制；「弹幕模式」可把当前视频送进独立小窗（开发版本截图）。</figcaption>
+  </figure>
+</div>
 
 ## 播放队列如何接着听
 

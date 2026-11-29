@@ -15,22 +15,13 @@ const products = [
     action: '查看安装与使用',
   },
   {
-    name: 'LiveLoom Web',
+    name: 'LiveLoom',
     chinese: '织幕',
     path: 'liveloom/',
     tag: '网页平台',
     description:
-      '云端录制、多账号调度、场次检索与多模态分析。前端与后端正在重建。',
-    action: '查看规划',
-  },
-  {
-    name: 'LiveLoom Recorder',
-    chinese: '织幕录制器',
-    path: 'recorder/',
-    tag: '录制节点',
-    description:
-      '跨平台常驻录制节点：全量采集弹幕与礼物，可选本地转写，自动上传云端。',
-    action: '查看规划',
+      '当前版本为 Vue 3 + .NET 10，负责录制、归档、检索与统计；React + Rust 重构进行中。',
+    action: '查看当前实现',
   },
   {
     name: 'DanmakuKit',
@@ -38,7 +29,7 @@ const products = [
     path: 'danmaku-kit/',
     tag: '公共仓库',
     description:
-      '协议解析、事件模型、React 弹幕组件与共享契约，四个项目共用一份实现。',
+      '协议解析、事件模型、React 弹幕组件与共享契约，三个项目共用一份实现。',
     action: '查看 API',
   },
 ];
@@ -49,7 +40,7 @@ export default function Home() {
   return (
     <Layout
       title="LiveLoom Docs"
-      description="DeskRadio、LiveLoom Web、LiveLoom Recorder 与 DanmakuKit 的统一文档。"
+      description="DeskRadio、LiveLoom 与 DanmakuKit 的统一文档。"
     >
       <header className={styles.hero}>
         <div className={styles.heroInner}>
@@ -60,7 +51,7 @@ export default function Home() {
             织成可检索的记忆。
           </h1>
           <p className={styles.subtitle}>
-            LiveLoom 生态的统一文档。单机弹幕软件、网页平台、录制节点与共享内核，
+            LiveLoom 生态的统一文档。单机弹幕软件、网页平台与共享内核，
             在这里找到各自的安装、使用与开发说明。
           </p>
           <div className={styles.actions}>
@@ -100,21 +91,66 @@ export default function Home() {
           ))}
         </section>
 
+        <section className={styles.showcase}>
+          <div className={styles.showcaseHead}>
+            <p className={styles.kicker}>INSIDE THE PRODUCT</p>
+            <h2 className={styles.sectionTitle}>真实界面，先看一眼</h2>
+            <p className={styles.sectionText}>
+              截图来自开发版本：DeskRadio 的桌面弹幕窗、LiveLoom 的 Vue 站点，以及 DanmakuKit 渲染的弹幕消息。
+              DeskRadio 部分截图为 0.4.x 版本，界面以当前版本为准。
+            </p>
+          </div>
+          <div className={styles.showcaseGrid}>
+            <figure className={styles.showcaseFigure}>
+              <img
+                src={`${baseUrl}media/deskradio/danmaku-panel.webp`}
+                alt="DeskRadio 弹幕窗：醒目留言、礼物、舰长与普通弹幕"
+                loading="lazy"
+              />
+              <figcaption>DeskRadio · 弹幕窗与消息列表</figcaption>
+            </figure>
+            <figure className={styles.showcaseFigure}>
+              <img
+                src={`${baseUrl}media/liveloom/song-history.webp`}
+                alt="LiveLoom 当前 Vue 版本的点歌历史页：按场次筛选、搜索歌曲或点歌人"
+                loading="lazy"
+              />
+              <figcaption>LiveLoom · 点歌历史（当前 Vue 版本）</figcaption>
+            </figure>
+            <figure className={styles.showcaseFigure}>
+              <img
+                src={`${baseUrl}media/danmaku-kit/message-render.webp`}
+                alt="DanmakuKit 渲染的弹幕消息：粉丝牌、金额与用户名颜色"
+                loading="lazy"
+              />
+              <figcaption>DanmakuKit · DanmakuMessageItem 渲染结果</figcaption>
+            </figure>
+          </div>
+          <figure className={styles.showcaseWide}>
+            <img
+              src={`${baseUrl}media/deskradio/demo.gif`}
+              alt="DeskRadio 直播间列表操作演示"
+              loading="lazy"
+            />
+            <figcaption>DeskRadio · 直播间列表（开发版本演示）</figcaption>
+          </figure>
+        </section>
+
         <section className={styles.flow}>
           <div>
             <p className={styles.kicker}>HOW IT FITS TOGETHER</p>
-            <h2 className={styles.sectionTitle}>一个内核，四种形态</h2>
+            <h2 className={styles.sectionTitle}>一个内核，两个产品</h2>
             <p className={styles.sectionText}>
-              DeskRadio 负责单机观看与创作，LiveLoom Web 负责云端录制、检索与分析，
-              LiveLoom Recorder 把分散的算力和带宽接进来，DanmakuKit 提供唯一的协议与渲染实现。
+              DeskRadio 负责单机观看与创作，LiveLoom 负责云端录制、检索与分析，
+              DanmakuKit 提供唯一的协议与渲染实现。LiveLoom Recorder 是 LiveLoom
+              后续的跨平台录制节点。
             </p>
           </div>
           <div className={styles.diagram} aria-label="LiveLoom 生态关系图">
             <div className={styles.diagramCore}>DanmakuKit</div>
             <div className={styles.diagramRow}>
               <span>DeskRadio</span>
-              <span>LiveLoom Web</span>
-              <span>Recorder</span>
+              <span>LiveLoom</span>
             </div>
           </div>
         </section>

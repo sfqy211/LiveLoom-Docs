@@ -2,6 +2,9 @@
 title: "窗口与 Dock"
 sidebar_position: 13
 ---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 DeskRadio（工位电台）提供丰富的窗口与桌面集成功能，打造原生桌面体验。
 
 ## 系统托盘
@@ -42,6 +45,17 @@ DeskRadio（工位电台）提供丰富的窗口与桌面集成功能，打造�
 - 支持 **10–100%** 背景不透明度调节
 - 全局背景跟随主题
 - 适合需要边工作边看弹幕的场景
+
+<figure className="doc-figure">
+  <img
+    src={useBaseUrl('/media/deskradio/appearance-settings.webp')}
+    alt="DeskRadio「外观设置」面板：主题、背景透明度、字体大小、表情样式、吸附动画与隐藏元素选项"
+    width="1040"
+    height="834"
+    loading="lazy"
+  />
+  <figcaption>「外观设置」可调整主题、背景透明度、字体大小与表情样式；下方的隐藏元素覆盖荣耀等级、粉丝牌、房管标志、昵称颜色、用户昵称与高能榜（开发版本截图）。</figcaption>
+</figure>
 
 ## 透传与隐身
 

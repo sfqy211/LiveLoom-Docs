@@ -88,3 +88,68 @@ html[data-theme='light'] .navbar {
 .theme-doc-sidebar-container {
   border-right: 1px solid var(--ll-border);
 }
+
+/* Documentation screenshots and demo video */
+.doc-figure {
+  margin: 1.5rem 0;
+}
+
+.doc-figure img,
+.doc-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ll-border);
+  border-radius: 10px;
+}
+
+.doc-figure img {
+  /* App screenshots are captured on a light UI with a transparent window background. */
+  background: #fff;
+}
+
+.doc-figure video {
+  background: var(--ll-card);
+}
+
+.doc-figure figcaption {
+  margin-top: 0.5rem;
+  color: var(--ll-muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.doc-figure--portrait {
+  max-width: 420px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.doc-figure--wide {
+  grid-column: 1 / -1;
+}
+
+.doc-media-grid,
+.doc-media-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.doc-media-grid .doc-figure,
+.doc-media-row .doc-figure {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .doc-media-grid,
+  .doc-media-row {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-figure--wide {
+    grid-column: auto;
+  }
+}
