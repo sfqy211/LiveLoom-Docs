@@ -29,7 +29,12 @@ const config: Config = {
     [
       'classic',
       {
-        docs: false,
+        docs: {
+          path: 'docs/danmaku-kit',
+          routeBasePath: 'danmaku-kit',
+          sidebarPath: './sidebars/danmaku-kit.ts',
+          editUrl: 'https://github.com/sfqy211/LiveLoom-Docs/edit/main/docs/danmaku-kit/',
+        },
         blog: false,
         theme: {
           customCss: './src/css/custom.css',
@@ -69,14 +74,18 @@ const config: Config = {
         editUrl: 'https://github.com/sfqy211/LiveLoom-Docs/edit/main/docs/recorder/',
       },
     ],
+  ],
+
+  themes: [
     [
-      '@docusaurus/plugin-content-docs',
+      require.resolve('@easyops-cn/docusaurus-search-local'),
       {
-        id: 'danmaku-kit',
-        path: 'docs/danmaku-kit',
-        routeBasePath: 'danmaku-kit',
-        sidebarPath: './sidebars/danmaku-kit.ts',
-        editUrl: 'https://github.com/sfqy211/LiveLoom-Docs/edit/main/docs/danmaku-kit/',
+        hashed: true,
+        language: ['zh'],
+        indexDocs: true,
+        indexBlog: false,
+        indexPages: true,
+        docsRouteBasePath: ['/deskradio', '/liveloom', '/recorder', '/danmaku-kit'],
       },
     ],
   ],
