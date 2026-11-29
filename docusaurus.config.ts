@@ -4,7 +4,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 
 const config: Config = {
   title: 'LiveLoom Docs',
-  tagline: '单机、网页、录制节点与共享内核的统一文档',
+  tagline: 'LiveLoom 品牌下三个项目的文档：LiveLoom Web、DeskRadio 与 DanmakuKit',
   favicon: 'img/favicon.svg',
 
   url: 'https://sfqy211.github.io',
@@ -89,8 +89,8 @@ const config: Config = {
         src: 'img/logo.svg',
       },
       items: [
+        {to: '/liveloom/', label: 'LiveLoom Web', position: 'left'},
         {to: '/deskradio/', label: 'DeskRadio', position: 'left'},
-        {to: '/liveloom/', label: 'LiveLoom', position: 'left'},
         {to: '/danmaku-kit/', label: 'DanmakuKit', position: 'left'},
         {
           href: 'https://github.com/sfqy211',
@@ -103,16 +103,16 @@ const config: Config = {
       style: 'dark',
       links: [
         {
-          title: '产品',
+          title: '文档',
           items: [
+            {label: 'LiveLoom Web', to: '/liveloom/'},
             {label: 'DeskRadio', to: '/deskradio/'},
-            {label: 'LiveLoom', to: '/liveloom/'},
+            {label: 'DanmakuKit', to: '/danmaku-kit/'},
           ],
         },
         {
-          title: '开发',
+          title: '生态',
           items: [
-            {label: 'DanmakuKit', to: '/danmaku-kit/'},
             {label: 'GitHub', href: 'https://github.com/sfqy211'},
           ],
         },

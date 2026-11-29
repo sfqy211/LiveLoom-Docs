@@ -8,7 +8,7 @@ DeskRadio（工位电台）是一款面向 B 站（bilibili）直播与视频音
 
 | 链接 | 地址 |
 | --- | --- |
-| 官网 / 文档站 | [https://sfqy211.github.io/DeskRadio/](https://sfqy211.github.io/DeskRadio/) |
+| 发布页 / 文档站 | [https://sfqy211.github.io/LiveLoom-Docs/deskradio/](https://sfqy211.github.io/LiveLoom-Docs/deskradio/) |
 | GitHub 仓库 | [https://github.com/sfqy211/DeskRadio](https://github.com/sfqy211/DeskRadio) |
 | 下载发布版 | [https://github.com/sfqy211/DeskRadio/releases](https://github.com/sfqy211/DeskRadio/releases) |
 | 反馈 Issue | [https://github.com/sfqy211/DeskRadio/issues](https://github.com/sfqy211/DeskRadio/issues) |

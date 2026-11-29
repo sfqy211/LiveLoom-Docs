@@ -5,9 +5,9 @@ sidebar_position: 1
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# LiveLoom 网页平台
+# LiveLoom Web
 
-LiveLoom 当前版本是一个面向 B 站直播的**弹幕录制、回放与统计分析平台**。代码仓库名为 `danmu_vue`，采用 **Vue 3 + .NET 10** 的前后端分离结构：浏览器端负责回放、筛选和图表，服务端负责账号托管、弹幕录制、场次归档与后台运维。
+LiveLoom Web 当前版本是一个面向 B 站直播的**弹幕录制、回放与统计分析平台**。代码仓库名为 `danmu_vue`，采用 **Vue 3 + .NET 10** 的前后端分离结构：浏览器端负责回放、筛选和图表，服务端负责账号托管、弹幕录制、场次归档与后台运维。
 
 :::note 版本口径
 本页按仓库当前代码描述。`server_net/Danmu.Server.csproj` 的 `TargetFramework` 是 `net10.0`，Docker 镜像也使用 .NET 10；旧 README、重构方案里写的 ".NET 9" 是升级前的口径。主库同样不是旧文档里的 MySQL，而是 **PostgreSQL（生产）或 SQLite（本地/回退）**，弹幕正文按场次写入 per-session SQLite 文件。详见 [架构](/liveloom/architecture/) 与 [数据存储](/liveloom/data/)。
@@ -18,7 +18,7 @@ LiveLoom 当前版本是一个面向 B 站直播的**弹幕录制、回放与统
 <figure className="doc-figure">
   <img
     src={useBaseUrl('/media/liveloom/home.webp')}
-    alt="LiveLoom 当前 Vue 站点的主播主页：主播资料、粉丝数、舰长数、视频数、最近开播时间，以及弹幕历史、点歌历史、B站主页和歌单入口"
+    alt="LiveLoom Web 当前 Vue 站点的主播主页：主播资料、粉丝数、舰长数、视频数、最近开播时间，以及弹幕历史、点歌历史、B站主页和歌单入口"
     width="1600"
     height="900"
     loading="eager"
@@ -88,5 +88,5 @@ LiveLoom 当前版本是一个面向 B 站直播的**弹幕录制、回放与统
 
 ## 名称与历史
 
-- 产品文档使用 **LiveLoom**；当前 Web 仓库、旧包名、App 数据目录等仍保留 `danmu_vue` / `bilidanmu` 等历史标识。
+- 品牌是 **LiveLoom**，网页主产品是 **LiveLoom Web**；当前 Web 仓库、旧包名、App 数据目录等仍保留 `danmu_vue` / `bilidanmu` 等历史标识。
 - 旧 README 把技术栈写成 ".NET 9 + MySQL + Microsoft Garnet + JSONL 主存储"，这是 v2.8 之前的实现摘要。当前代码已经迁移到 .NET 10、PostgreSQL/SQLite 主库、per-session SQLite 弹幕库；Garnet 仍可作为单实例内嵌 Redis 使用，JSONL 只保留迁移工具和历史数据含义。
