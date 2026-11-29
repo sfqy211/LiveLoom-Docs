@@ -9,19 +9,19 @@ const products = [
     name: 'LiveLoom Web',
     chinese: '万象台',
     path: 'liveloom/',
-    tag: '主产品 · 网页平台',
+    tag: '网页平台',
     description:
       '当前版本为 Vue 3 + .NET 10，负责录制、归档、检索与统计；React + Rust 重构进行中。',
-    action: '查看当前实现',
+    action: '查看 LiveLoom Web 文档',
   },
   {
     name: 'DeskRadio',
     chinese: '工位电台',
     path: 'deskradio/',
-    tag: '客户端产品',
+    tag: '客户端应用',
     description:
       '把直播间收进桌面小窗：弹幕、直播音频、实时字幕与视频播放，全部留在本地。',
-    action: '查看安装与使用',
+    action: '查看 DeskRadio 文档',
   },
   {
     name: 'DanmakuKit',
@@ -30,7 +30,7 @@ const products = [
     tag: '公共仓库',
     description:
       '协议解析、事件模型、React 弹幕组件与共享契约，三个项目共用一份实现。',
-    action: '查看 API',
+    action: '查看 DanmakuKit 文档',
   },
 ];
 
@@ -39,28 +39,25 @@ export default function Home() {
 
   return (
     <Layout
-      title="LiveLoom Docs"
+      title="LiveLoom（万象）文档"
       description="LiveLoom（万象）品牌下 LiveLoom Web（万象台）、DeskRadio 与 DanmakuKit 的统一文档。"
     >
       <header className={styles.hero}>
         <div className={styles.heroInner}>
-          <p className={styles.kicker}>LIVELOOM DOCS</p>
+          <p className={styles.kicker}>LIVELOOM（万象）文档</p>
           <h1 className={styles.title}>
-            把每一场直播，
+            三个项目，
             <br />
-            织成可检索的记忆。
+            一份文档。
           </h1>
           <p className={styles.subtitle}>
-            LiveLoom（万象）是一个品牌：LiveLoom Web（万象台）是主产品，DeskRadio 是客户端产品，
-            DanmakuKit 是共享内核。这里集中维护三者的安装、使用与开发文档。
+            LiveLoom（万象）品牌下的三个项目：LiveLoom Web（万象台）、DeskRadio（工位电台）
+            与 DanmakuKit（共享内核）。这里集中维护三者的安装、使用与开发文档。
           </p>
           <div className={styles.actions}>
-            <Link className={styles.primaryAction} to={`${baseUrl}liveloom/`}>
-              从 LiveLoom Web 开始
-            </Link>
-            <Link className={styles.secondaryAction} to={`${baseUrl}deskradio/`}>
-              查看 DeskRadio
-            </Link>
+            <a className={styles.primaryAction} href="#projects">
+              浏览三个项目
+            </a>
           </div>
         </div>
         <div className={styles.loom} aria-hidden="true">
@@ -72,7 +69,7 @@ export default function Home() {
       </header>
 
       <main className={styles.main}>
-        <section className={styles.grid}>
+        <section className={styles.grid} id="projects">
           {products.map((product) => (
             <Link
               key={product.name}
@@ -93,7 +90,7 @@ export default function Home() {
 
         <section className={styles.showcase}>
           <div className={styles.showcaseHead}>
-            <p className={styles.kicker}>INSIDE THE PRODUCT</p>
+            <p className={styles.kicker}>INSIDE THE PROJECTS</p>
             <h2 className={styles.sectionTitle}>真实界面，先看一眼</h2>
             <p className={styles.sectionText}>
               截图来自开发版本：LiveLoom Web 的 Vue 站点、DeskRadio 的桌面弹幕窗，以及 DanmakuKit 渲染的弹幕消息。
@@ -139,10 +136,10 @@ export default function Home() {
         <section className={styles.flow}>
           <div>
             <p className={styles.kicker}>HOW IT FITS TOGETHER</p>
-            <h2 className={styles.sectionTitle}>一个内核，两个产品</h2>
+            <h2 className={styles.sectionTitle}>一个品牌，三个项目</h2>
             <p className={styles.sectionText}>
-              DeskRadio 负责单机观看与创作，LiveLoom 负责云端录制、检索与分析，
-              DanmakuKit 提供唯一的协议与渲染实现。LiveLoom Recorder 是 LiveLoom
+              LiveLoom Web 负责云端录制、检索与分析，DeskRadio 负责桌面客户端，
+              DanmakuKit 提供共享的协议与渲染实现。LiveLoom Recorder 是 LiveLoom Web
               后续的跨平台录制节点。
             </p>
           </div>
@@ -150,7 +147,7 @@ export default function Home() {
             <div className={styles.diagramCore}>DanmakuKit</div>
             <div className={styles.diagramRow}>
               <span>DeskRadio</span>
-              <span>LiveLoom</span>
+              <span>LiveLoom Web</span>
             </div>
           </div>
         </section>
