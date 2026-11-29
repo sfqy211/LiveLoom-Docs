@@ -7,7 +7,7 @@ import styles from './index.module.css';
 const products = [
   {
     name: 'LiveLoom Web',
-    chinese: '织幕',
+    chinese: '万象台',
     path: 'liveloom/',
     tag: '主产品 · 网页平台',
     description:
@@ -40,7 +40,7 @@ export default function Home() {
   return (
     <Layout
       title="LiveLoom Docs"
-      description="LiveLoom 品牌下 LiveLoom Web、DeskRadio 与 DanmakuKit 的统一文档。"
+      description="LiveLoom（万象）品牌下 LiveLoom Web（万象台）、DeskRadio 与 DanmakuKit 的统一文档。"
     >
       <header className={styles.hero}>
         <div className={styles.heroInner}>
@@ -51,7 +51,7 @@ export default function Home() {
             织成可检索的记忆。
           </h1>
           <p className={styles.subtitle}>
-            LiveLoom 是一个品牌：LiveLoom Web 是主产品，DeskRadio 是客户端产品，
+            LiveLoom（万象）是一个品牌：LiveLoom Web（万象台）是主产品，DeskRadio 是客户端产品，
             DanmakuKit 是共享内核。这里集中维护三者的安装、使用与开发文档。
           </p>
           <div className={styles.actions}>

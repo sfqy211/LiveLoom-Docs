@@ -88,5 +88,5 @@ LiveLoom Web 当前版本是一个面向 B 站直播的**弹幕录制、回放�
 
 ## 名称与历史
 
-- 品牌是 **LiveLoom**，网页主产品是 **LiveLoom Web**；当前 Web 仓库、旧包名、App 数据目录等仍保留 `danmu_vue` / `bilidanmu` 等历史标识。
+- 品牌是 **LiveLoom（万象）**，网页主产品是 **LiveLoom Web（万象台）**；当前 Web 仓库、旧包名、App 数据目录等仍保留 `danmu_vue` / `bilidanmu` 等历史标识。
 - 旧 README 把技术栈写成 ".NET 9 + MySQL + Microsoft Garnet + JSONL 主存储"，这是 v2.8 之前的实现摘要。当前代码已经迁移到 .NET 10、PostgreSQL/SQLite 主库、per-session SQLite 弹幕库；Garnet 仍可作为单实例内嵌 Redis 使用，JSONL 只保留迁移工具和历史数据含义。

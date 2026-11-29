@@ -9,7 +9,7 @@ sidebar_position: 11
 LiveLoom Recorder 尚未实现，仓库也尚未建立。本页只记录产品方向和已知的规划边界，**不是安装/使用文档**。当前可用的录制实现是 `danmu_vue` 服务端的 `BilibiliRecorder`，以及可接入中心的 `danmakus-core` 采集端；见 [录制链路](/liveloom/recording/) 与 [分布式采集](/liveloom/distributed-ingest/)。
 :::
 
-LiveLoom Recorder（织幕录制器）是 LiveLoom 生态的**跨平台录制节点**：常驻后台，录制直播间的弹幕、礼物、SC、进场、点赞与音频，可选在本地配置 ASR 做转写，再把结果上传云端。
+LiveLoom Recorder（万象录制器）是 LiveLoom（万象）生态的**跨平台录制节点**：常驻后台，录制直播间的弹幕、礼物、SC、进场、点赞与音频，可选在本地配置 ASR 做转写，再把结果上传云端。
 
 ## 为什么需要独立录制节点
 

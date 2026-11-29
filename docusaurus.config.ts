@@ -4,7 +4,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 
 const config: Config = {
   title: 'LiveLoom Docs',
-  tagline: 'LiveLoom 品牌下三个项目的文档：LiveLoom Web、DeskRadio 与 DanmakuKit',
+  tagline: 'LiveLoom（万象）品牌下三个项目的文档：LiveLoom Web（万象台）、DeskRadio 与 DanmakuKit',
   favicon: 'img/favicon.svg',
 
   url: 'https://sfqy211.github.io',
@@ -117,7 +117,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} LiveLoom. AGPL-3.0.`,
+      copyright: `Copyright © ${new Date().getFullYear()} LiveLoom（万象）. AGPL-3.0.`,
     },
     prism: {
       theme: prismThemes.github,

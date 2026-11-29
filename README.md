@@ -1,6 +1,6 @@
 # LiveLoom 文档
 
-LiveLoom 品牌下三个项目的统一文档站：LiveLoom Web（主产品，当前 Vue + .NET 实现，重构中）、DeskRadio（客户端产品）与 DanmakuKit（共享内核）。
+LiveLoom（万象）品牌下三个项目的统一文档站：LiveLoom Web（万象台，主产品，当前 Vue + .NET 实现，重构中）、DeskRadio（客户端产品）与 DanmakuKit（共享内核）。
 
 站点使用 Docusaurus 3 + React，三个 docs 实例分别挂载在 `/deskradio/`、`/liveloom/` 与 `/danmaku-kit/`；录制节点作为 LiveLoom 的后续规划页。
 
