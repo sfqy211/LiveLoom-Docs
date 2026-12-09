@@ -270,6 +270,7 @@ const settings = await tauriCommands.settings.get()
 | 命令 | 参数 | 返回 | 说明 |
 | --- | --- | --- | --- |
 | `quit_app_cmd` | — | `void` | 停止自动任务、断开连接、保存几何后退出 |
+| `main_window_events_ready` | `event` | `void` | 主窗口注册 `ai-navigate`、`ai-confirm-request` 或 `live-frame-request` 监听后回报，以便静默启动后首次建窗时投递事件 |
 | `set_brand_accent` | `accent` | `void` | 主题应用后把强调色（`#RRGGBB`）同步给托盘与窗口图标；新建弹幕窗/视频窗时自动补色 |
 
 ## AI 命令 (`ai`)
