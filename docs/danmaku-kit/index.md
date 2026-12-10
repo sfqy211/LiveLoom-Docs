@@ -29,20 +29,20 @@ DanmakuKit 是 LiveLoom 生态的共享内核，供 DeskRadio、LiveLoom 与 Liv
 
 ## 在生态中的位置
 
-- **DeskRadio** 通过固定 Git 修订使用 Rust crate，通过本地 `file:` 依赖使用 React 包。
-- **LiveLoom Web** 与规划中的 **LiveLoom Recorder** 使用同一个 Rust crate；Recorder 的本地 UI 也复用 React 包。
+- **DeskRadio** 从 crates.io 按精确版本依赖 Rust crate，通过本地 `file:` 依赖使用 React 包。
+- **LiveLoom Web** 与 **LiveLoom Recorder** 使用同一个 Rust crate；Recorder 的本地 UI 也复用 React 包。
 - **LiveLoom Docs** 维护协议、事件模型和 API 说明。
 
 ## 快速安装
 
-Rust：
+Rust 从 crates.io 安装，API 尚未稳定，用精确版本锁定：
 
 ```toml
 [dependencies]
-danmaku-kit = { git = "https://github.com/sfqy211/DanmakuKit.git", rev = "<revision>" }
+danmaku-kit = { version = "=0.1.0", features = ["full"] }
 ```
 
-React：
+React 包尚未发布到 npm，消费方使用本地路径：
 
 ```sh
 npm install ../DanmakuKit/packages/ui
@@ -59,6 +59,7 @@ import { DanmakuMessageItem } from "@danmaku-kit/ui";
 - [React 组件](/danmaku-kit/react/)
 - [协议与事件模型](/danmaku-kit/protocol/)
 - [共享契约](/danmaku-kit/contracts/)
+- [发布与升级](/danmaku-kit/release/)
 
 ## 仓库
 

@@ -7,6 +7,7 @@ const sidebars: SidebarsConfig = {
     'react',
     'protocol',
     'contracts',
+    'release',
   ],
 };
 
