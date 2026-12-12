@@ -1,88 +1,132 @@
 ---
-title: LiveLoom Recorder（规划中）
+title: LiveLoom Recorder（万象录制器）
 sidebar_position: 11
 ---
 
-# LiveLoom Recorder（规划中）
+# LiveLoom Recorder（万象录制器）
 
-:::warning 规划页
-LiveLoom Recorder 尚未实现，仓库也尚未建立。本页只记录产品方向和已知的规划边界，**不是安装/使用文档**。当前可用的录制实现是 `danmu_vue` 服务端的 `BilibiliRecorder`，以及可接入中心的 `danmakus-core` 采集端；见 [录制链路](/liveloom/recording/) 与 [分布式采集](/liveloom/distributed-ingest/)。
-:::
+LiveLoom（万象）的 B 站直播文本采集节点：连接直播间，把弹幕、礼物、醒目留言等事件按
+B 站下发的时间戳记录到本地 SQLite，再上传到 [LiveLoom Web](/liveloom/) 归档服务。
 
-LiveLoom Recorder（万象录制器）是 LiveLoom（万象）生态的**跨平台录制节点**：常驻后台，录制直播间的弹幕、礼物、SC、进场、点赞与音频，可选在本地配置 ASR 做转写，再把结果上传云端。
+- 仓库：[sfqy211/LiveLoom-Recorder](https://github.com/sfqy211/LiveLoom-Recorder)
+- 上传协议：[`liveloom-contract`](https://crates.io/crates/liveloom-contract)
+- 事件模型：[DanmakuKit](/danmaku-kit/) 的 `DanmakuEvent`
 
-## 为什么需要独立录制节点
+## 为什么是独立仓库
 
-当前 Web 平台的录制能力绑在中心服务器上：
+Recorder 与 LiveLoom Web 是两个独立仓库，因为两者的发布节奏和交付对象完全不同：
 
-- 每个房间是中心进程内的一个 `BilibiliRecorder`；
-- B 站连接、Redis 缓冲、per-session SQLite 都在中心机器；
-- 房间多了以后，中心要同时承担 API、录制、账号池和采集调度，B 站配额和带宽都集中在一台机器。
+| | LiveLoom Web | LiveLoom Recorder |
+| --- | --- | --- |
+| 部署对象 | 你自己的服务器 | 用户自己的机器或节点 |
+| 发布方式 | 推送即自动部署 | 打 tag 生成可下载产物 |
+| 升级节奏 | 随时可发 | 跟随 B 站协议变化 |
+| 受众 | 运维 / 管理员 | 终端用户 |
 
-分布式采集已经证明了"采集与中心分离"可行：`danmakus-core` 客户端负责连 B 站，中心负责分配房间、归并场次和去重。LiveLoom Recorder 是这个方向的产品化形态——一个可安装、可观测、可升级的桌面/服务器节点，而不是要求用户自己编译上游客户端。
-
-## 计划中的能力
-
-以下来自早期占位文档和当前分布式采集的约束，均未实现：
-
-| 能力 | 说明 |
-| --- | --- |
-| Windows 与 Linux | 单二进制、无桌面壳；常驻后台 |
-| 本地网页控制台 | 概览、房间、配置、日志、配对 |
-| 多房间并发录制 | 按节点容量分配；断网缓冲与重连 |
-| 可选本地 ASR | 会后批量转写或准实时字幕 |
-| 云端配对 | 用节点 Token 绑定到 LiveLoom 中心 |
-| 任务租约 | 中心下发房间租约，节点按租约录制，掉线可被接管 |
-| 批量上传 | 事件批次上传、幂等去重、失败重试 |
-| 本地缓存 | 断网时先落本地，恢复后补传 |
-
-## 与现有实现的关系
+放在同一仓库时，两套 CI 需要靠 `paths` 过滤区分，同一份 `Cargo.lock` 也会让依赖升级互相牵制。
 
 ```text
-                 ┌─────────────────────────────┐
-                 │        LiveLoom Web         │
-                 │  账号池 / 房间 / 场次 / 查询  │
-                 └──────────────┬──────────────┘
-                                │ 租约、Token、规则
-        ┌───────────────────────┼───────────────────────┐
-        │                       │                       │
-┌───────┴────────┐     ┌────────┴────────┐     ┌────────┴────────┐
-│ BilibiliRecorder│     │ danmakus-core   │     │ LiveLoom        │
-│ 中心本机录制     │     │ 现有兼容采集端   │     │ Recorder（规划） │
-└────────────────┘     └─────────────────┘     └─────────────────┘
+┌──────────────────────┐
+│ LiveLoom Recorder    │  连 B 站 → 本地 SQLite
+│ （独立仓库 / 容器）   │
+└──────────┬───────────┘
+           │ POST /api/v1/batches（Unix socket 或 HTTPS）
+           ↓
+┌──────────────────────┐
+│ LiveLoom Web         │  PostgreSQL → 静态归档 JSON
+│ API + 静态站         │
+└──────────┬───────────┘
+           │ 只读 JSON
+           ↓
+        访客
 ```
 
-- **现在**：中心本机录制（`BilibiliRecorder`）和 danmakus 兼容采集端都可以工作；两者写入同一个中心、同一套 per-session SQLite。
-- **未来**：LiveLoom Recorder 作为独立的跨平台节点，复用 [DanmakuKit](/danmaku-kit/) 的 Rust 协议/事件模型和 React 本地 UI；中心仍然是 LiveLoom Web。
-- **不会改变**：会话身份仍是 `(主播 UID, 开播时间)`；跨节点去重仍靠 `message_id`；中心仍负责场次归并和封盘。
+Recorder 与 Web 只通过 `liveloom-contract` 定义的批次契约耦合，不共享代码。
 
-## 与 danmakus-core 的区别
+## 录制需要 B 站账号
 
-| 维度 | danmakus-core（现有） | LiveLoom Recorder（规划） |
-| --- | --- | --- |
-| 形态 | TypeScript/Bun 采集内核 + 上游客户端 | 单二进制、本地 Web 控制台 |
-| 配置 | CLI/环境变量/客户端 UI | 配对 + 本地配置页 |
-| 协议 | Core Runtime WS + MessagePack | 预期复用 DanmakuKit Rust 协议，具体传输待定 |
-| 本地存储 | 依赖上游 outbox | 计划本地缓存/断网补传 |
-| ASR | 无 | 可选本地 ASR |
-| 目标用户 | 愿意折腾客户端的用户 | 普通主播/运维，安装即用 |
+匿名连接会被 B 站降级：弹幕缺 `uid`、用户名打码成 `0***`、部分事件不带时间戳。这会让跨节点
+去重的 `id` 失去唯一性，因此登录是硬性要求——未配置凭据时直接拒绝启动。
 
-具体协议、存储格式和配对流程尚未定稿。等 DanmakuKit 的摄入/任务契约稳定后，再在本页补齐安装、配对、角色配置与故障排查。
+### 扫码登录
 
-## 待定问题
+```sh
+liveloom-recorder --state ./data login
+```
 
-- 节点与中心的传输：继续用 Core Runtime WS，还是定义新的 HTTP/gRPC 契约。
-- 本地缓存格式：SQLite 还是按场次分段文件；如何与中心 per-session SQLite 对齐。
-- 任务租约：沿用当前 `holdingRooms` 推送，还是引入显式 lease/续约。
-- ASR：本地模型选型、是否上传音频、字幕与弹幕时间轴如何对齐。
-- 升级与回滚：单二进制自更新，还是包管理器/容器。
-- 可观测性：本地日志、中心侧节点指标、限流与背压。
+终端打印二维码，同时在 `<state>/login-qr.png` 存一份图片。用哔哩哔哩 App 扫码确认后，
+Cookie 写入 `<state>/bili-cookie.txt`。
 
-这些问题不在当前 Web 平台范围内；在决定之前，不应把 LiveLoom Recorder 写成已可用功能。
+多账号用不同的 `--state` 或 `--out`：
+
+```sh
+liveloom-recorder --state ./node-a login --out ./node-a/cookie.txt
+liveloom-recorder --state ./node-b login --out ./node-b/cookie.txt
+```
+
+### 使用已有 Cookie
+
+```sh
+export LIVELOOM_BILI_COOKIE="SESSDATA=...; bili_jct=...; DedeUserID=..."
+```
+
+或：
+
+```sh
+liveloom-recorder --bili-cookie-file ./cookie.txt --state ./data capture --room 527206
+```
+
+至少需要 `SESSDATA` 和 `bili_jct`。启动时用 nav 接口校验登录态，无效则退出。
+
+## 录制与上传
+
+```sh
+liveloom-recorder --state ./data --bili-cookie-file ./cookie.txt \
+  capture --room 527206 --socket /run/liveloom/ingest.sock
+```
+
+| 上传参数 | 用途 |
+| --- | --- |
+| `--socket <path>` | 与本机 API 共享的 Unix socket（容器部署推荐） |
+| `--server <url>` | HTTPS 服务地址；回环地址允许 HTTP |
+
+节点令牌通过 `LIVELOOM_NODE_TOKEN` 提供，由 LiveLoom Web 管理员签发。
+
+## 其他命令
+
+```sh
+# 采集与上传状态（JSON）
+liveloom-recorder --state ./data status
+
+# 补传本地待传批次
+LIVELOOM_NODE_TOKEN=... liveloom-recorder --state ./data flush --socket /run/liveloom/ingest.sock
+
+# 用录好的原始命令回放，验证解析与批次生成（不连 B 站）
+liveloom-recorder --state ./data replay --input ./tests/fixtures/room.jsonl
+```
+
+## 归档收录范围
+
+多节点录制同一场时，`id` 是云端去重主键、`timestamp` 是共享时间轴，两者都必须由 B 站字段决定。
+Recorder 只收录 `danmaku`、`gift`、`entry`、`superChat`、`guard`、`like`。
+
+开播标记、房间统计等事件的 `id` 或时间依赖本机时钟（`subsec_nanos`、`Uuid::new_v4()`、
+`system_unix_now()`），两个节点会得到不同值，因此不进归档。这让「同一场直播由不同节点录制」
+能可靠合并，代价是页面时间线不展示开播 / 下播标记。
+
+## 数据完整性
+
+- **先去重再合并**：弹幕 `id` 取 B 站 `extra.id_str`（dmid），跨节点天然一致。
+- **不记录覆盖区间**：连接时段来自各节点本机时钟，无法对齐；归档只保留「场次 ID + 官方时间」。
+- **先落盘再上传**：网络中断时数据留在本地 SQLite，恢复后自动补传；上传成功的批次也保留在本地。
+
+## 后续规划
+
+- 本地 Web 控制台：浏览器里扫码登录、查看采集状态与日志，替代纯命令行操作。
+- 多房间并发录制、可选本地 ASR。
 
 ## 相关页面
 
-- [分布式采集](/liveloom/distributed-ingest/)：当前已经可用的多节点接入方式
-- [录制链路](/liveloom/recording/)：中心本机录制器的完整实现
+- [LiveLoom Web](/liveloom/)：归档服务、节点凭据与接口
 - [DanmakuKit](/danmaku-kit/)：共享协议、事件模型与 React 渲染
-- [DeskRadio](/deskradio/)：单机弹幕软件，复用 DanmakuKit
+- [DeskRadio](/deskradio/)：单机弹幕客户端，复用同一套内核

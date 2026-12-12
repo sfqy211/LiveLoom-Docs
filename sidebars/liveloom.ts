@@ -10,7 +10,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: '当前实现',
-      items: ['architecture', 'recording', 'data', 'api', 'admin'],
+      items: ['architecture', 'recording', 'data', 'api', 'admin', 'recorder'],
     },
     {
       type: 'category',
@@ -21,11 +21,6 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: '历史与重构',
       items: ['refactor'],
-    },
-    {
-      type: 'category',
-      label: '后续规划',
-      items: ['recorder'],
     },
   ],
 };

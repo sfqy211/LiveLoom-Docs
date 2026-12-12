@@ -68,7 +68,7 @@ LiveLoom Web 当前版本是一个面向 B 站直播的**弹幕录制、回放�
 ## 当前状态
 
 - **当前形态仍是 Vue 3 + .NET 版本**。本栏目的所有接口、表结构和运行行为都以 `danmu_vue` 当前代码为准。
-- **React + Rust 的新一代实现尚未上线**。DeskRadio（单机弹幕软件）、DanmakuKit（共享协议与渲染内核）和规划中的 LiveLoom Recorder 是生态的下一阶段；它们与当前 Web 平台共享产品方向，但不是本文档描述的当前服务。
+- **React + Rust 的新一代实现正在开发中**。DeskRadio（单机弹幕客户端）、DanmakuKit（共享协议与渲染内核）、LiveLoom Web（Rust 归档服务 + React 静态站）与 LiveLoom Recorder（独立仓库的采集节点）是生态的下一阶段。本栏目前几页描述的仍是旧的 Vue 3 + .NET 平台，Recorder 与新的 Rust 实现见各自页面。
 - 代码正在从"单机录制 + JSONL 文件"向"中心调度 + per-session SQLite + 分布式采集"演进。部分旧文档（`重构方案.md`、`架构基线与风险台账.md`、`ADR-3` 的标题状态）停留在迁移前，请以本栏目为准。
 
 ## 文档地图
@@ -84,7 +84,7 @@ LiveLoom Web 当前版本是一个面向 B 站直播的**弹幕录制、回放�
 | [分布式采集](/liveloom/distributed-ingest/) | danmakus-core 兼容层、端点、会话归并、跨节点去重、已知限制 |
 | [历史与重构](/liveloom/refactor/) | 重构方案、参考调研、ADR 摘要、风险台账 |
 | [更新日志](/liveloom/changelog/) | 按版本归纳的关键变更 |
-| [LiveLoom Recorder](/liveloom/recorder/) | 规划中的跨平台录制节点（未实现） |
+| [LiveLoom Recorder](/liveloom/recorder/) | 独立仓库的录制节点：B 站登录、弹幕采集与上传 |
 
 ## 名称与历史
 

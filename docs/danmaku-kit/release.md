@@ -10,7 +10,7 @@ description: danmaku-kit 与 @danmaku-kit/ui 的版本发布、消费方升级�
 
 | 包 | 注册表 | 当前版本 |
 | --- | --- | --- |
-| `danmaku-kit` | crates.io | `0.1.0` |
+| `danmaku-kit` | crates.io | `0.1.1` |
 | `@danmaku-kit/ui` | 尚未发布（消费方使用本地 `file:` 链接） | `0.1.0` |
 
 `@danmaku-kit/ui` 目前只有 DeskRadio 一个消费方，发布流程待网页端开始开发后启用。
@@ -21,7 +21,7 @@ Rust 侧用精确版本，不写 `^`：
 
 ```toml
 [dependencies]
-danmaku-kit = { version = "=0.1.0", features = ["full"] }
+danmaku-kit = { version = "=0.1.1", features = ["full"] }
 ```
 
 按需选择 feature，避免引入不需要的重依赖：
@@ -47,7 +47,7 @@ danmaku-kit = { version = "=0.1.0", features = ["full"] }
 在 `DanmakuKit` 仓库根目录执行：
 
 ```sh
-./scripts/publish.sh --version 0.1.1
+./scripts/publish.sh --version 0.1.2
 ```
 
 脚本会依次完成：检查工作区干净 → 更新 crate 与 npm 包版本号 → 跑全部测试 → `cargo package` 与 `npm pack` 预演 → 发布 → 提交版本号并打 tag。
@@ -55,7 +55,7 @@ danmaku-kit = { version = "=0.1.0", features = ["full"] }
 只想验证不发布：
 
 ```sh
-./scripts/publish.sh --version 0.1.1 --dry-run
+./scripts/publish.sh --version 0.1.2 --dry-run
 ```
 
 前置条件：
@@ -66,7 +66,7 @@ danmaku-kit = { version = "=0.1.0", features = ["full"] }
 当前 `@danmaku-kit/ui` 尚未发布，可先用 `--crate-only` 只发 Rust 包：
 
 ```sh
-./scripts/publish.sh --version 0.1.1 --crate-only
+./scripts/publish.sh --version 0.1.2 --crate-only
 ```
 
 ## 消费方升级

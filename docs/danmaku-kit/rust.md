@@ -70,6 +70,7 @@ let keyframe = parse_room_keyframe(&room_info)?;
 | `emoticon` | 表情元信息与纯表情判定 |
 | `flv_demux` | FLV 解封装取 AAC 帧 |
 | `bili` | 凭据、WBI、buvid、API 客户端、心跳、主机探测（feature 门控） |
+| `bili::login` | TV 扫码登录、状态轮询与授权刷新（feature `bili-api`） |
 | `stream_proxy` | 本地 HTTP 流代理（feature `stream-proxy`） |
 | `reference` | 上游 LAPLACE Chat SDK 事件字典查询 |
 
@@ -83,6 +84,30 @@ cargo test --workspace --locked
 cargo check -p danmaku-kit --features full
 cargo test -p danmaku-kit --features full
 ```
+
+## 登录
+
+`bili::login`（feature `bili-api`）提供 B 站 TV 扫码登录，供客户端、Recorder 与服务端共用：
+
+```rust
+use danmaku_kit::bili::login::{poll_tv_qr, request_tv_qr, QrPollResult};
+
+let qr = request_tv_qr("Mozilla/5.0 MyApp/1.0").await?;   // qr.url 渲染成二维码
+loop {
+    match poll_tv_qr("Mozilla/5.0 MyApp/1.0", &qr.auth_code).await? {
+        QrPollResult::Pending { .. } | QrPollResult::Scanned { .. } => { /* 继续轮询 */ }
+        QrPollResult::Expired { .. } => break,                 // 重新申请
+        QrPollResult::Success(success) => {
+            // success.cookie / credential / access_token / uid / username
+            break;
+        }
+    }
+}
+```
+
+- 函数只处理协议，不碰持久化；Cookie、token 由调用方自行保存。
+- HTTP 客户端由内核创建，调用方只传 `user_agent`，避免两边 `reqwest` 版本不兼容。
+- `refresh_access_token` 用 refresh_token 续期，同样由内核发请求。
 
 ## 约束
 
