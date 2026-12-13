@@ -19,6 +19,11 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '新一代实现',
+      items: ['rust-archive'],
+    },
+    {
+      type: 'category',
       label: '历史与重构',
       items: ['refactor'],
     },
