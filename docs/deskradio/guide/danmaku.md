@@ -91,6 +91,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 - 解读可由「AI 接入」页配置的内置 OpenAI 兼容模型定时生成，也可由外部 AI 通过 MCP 工具 `live feed` / `live insight_push` 推送
 - 每次解读都会把全局与当前主播的「提示词与记忆」（同一份内容）一起交给 AI；模型可在解读后更新，也可在「AI 接入 → 提示词与记忆」手动编辑
 - 解读输入会合并相同弹幕与表情，不包含 UID、用户名与头像
+- 内置解读可为视觉模型开启「附带当前画面帧」：每次解读先抓取当前直播画面一起发送，抓帧失败自动退回纯文本；外部 AI 也可在 `live feed` 传 `includeFrame:true` 获取当前画面帧
 
 ## 常见问题
 

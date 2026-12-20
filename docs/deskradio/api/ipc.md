@@ -274,6 +274,7 @@ const settings = await tauriCommands.settings.get()
 ## AI 命令 (`ai`)
 
 「AI 接入」页使用的管理命令，以及 AI 抓帧时前端与 Rust 之间的两个内部回调。
+抓帧管线由 `live get_frame`、`live feed` 的 `includeFrame` 与内置解读附带画面帧共用。
 外部 AI 客户端走的是本地 MCP 通道
 （见 [MCP 工具参考](/deskradio/api/mcp/)），最终进调度入口 `ai::dispatch::call_tool`，
 权限与 AI 日志对两者一致。工具清单与调用记录不走前端，记在 AI 专用日志
@@ -299,6 +300,6 @@ const settings = await tauriCommands.settings.get()
 | `ai_mcp_regenerate_token` | — | `string` | 重新生成 token，旧 token 立即失效 |
 | `ai_insights_list` | `roomId` | `AiInsight[]` | 读取某直播间的 AI 实时解读（最新在前；内存中每房间保留最近 50 条） |
 | `ai_insights_clear` | `roomId` | `void` | 清空某直播间的解读记录 |
-| `ai_internal_config_get` | — | `InternalAiConfig` | 读取内置解读配置（接口地址 / API Key / 模型 / 输入模式 / 间隔） |
-| `ai_internal_config_set` | `config` | `InternalAiConfig` | 保存并规整内置解读配置（间隔限制 10–600 秒） |
+| `ai_internal_config_get` | — | `InternalAiConfig` | 读取内置解读配置（`enabled` / `baseUrl` / `apiKey` / `model` / `inputMode` / `intervalSeconds` / `includeFrame`；`includeFrame` 默认 false，开启后每次解读附带当前画面帧） |
+| `ai_internal_config_set` | `config` | `InternalAiConfig` | 保存并规整内置解读配置（间隔限制 10–600 秒；`includeFrame` 默认 false） |
 | `ai_internal_status` | — | `InternalAiStatus` | 内置解读运行状态（`lastRunAt` / `lastError` / `lastRoomId`） |
