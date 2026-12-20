@@ -79,7 +79,7 @@ DeskRadio（工位电台）的「AI 接入」启动的本地 MCP server 把应�
 | `video` | search、get_info、get_subtitle、get_danmaku、danmaku_send、get_comments、get_replies、fav_folders、fav_list、watch_later、watch_later_remove、play、stop、comment_like、comment_post |
 | `account` | list、get_current、get_wallet、switch、remove |
 | `settings` | get、patch |
-| `memory` | get、set、append、list、delete、prompt_get、prompt_set、prompt_list |
+| `memory` | get、set、append、list、delete |
 | `mcp_describe` | domain?、action? |
 
 > 风险等级按解析后的真实 action 判定（见上一节），与域工具本身无关；确认弹窗里的工具名显示为 `域.action`。
@@ -118,7 +118,7 @@ DeskRadio（工位电台）的「AI 接入」启动的本地 MCP server 把应�
 | `watch_status` | read | `sessionId`* | 会话健康度：缓冲、已收/丢弃、连接、重连、结束原因 |
 | `watch_stop` | write | `sessionId`*、`remove`(默认 false) | 停止采集；默认保留缓冲供继续 collect |
 | `watch_list` | read | — | 列出全部会话（含已结束、保留期内） |
-| `feed` | read | `windowSeconds`(5-600, 默认 60)、`includeTranscript`(默认 false) | 当前直播间最近窗口的 AI 解读输入：相同正文弹幕合并计数、纯表情按表情合并计数、礼物/SC/舰长汇总、进场只给次数，**不包含任何用户身份（uid / 用户名 / 头像均已移除）**；同时返回 `prompts`（`global` 与 `room` 提示词）、`recentInsights`（最近几条解读）与指标。默认只含弹幕，`includeTranscript=true` 时附带语音字幕（需 STT 运行） |
+| `feed` | read | `windowSeconds`(5-600, 默认 60)、`includeTranscript`(默认 false) | 当前直播间最近窗口的 AI 解读输入：相同正文弹幕合并计数、纯表情按表情合并计数、礼物/SC/舰长汇总、进场只给次数，**不包含任何用户身份（uid / 用户名 / 头像均已移除）**；同时返回 `memory`（`global` 与 `room` 的提示词与记忆）、`recentInsights`（最近几条解读）与指标。默认只含弹幕，`includeTranscript=true` 时附带语音字幕（需 STT 运行） |
 | `insight_push` | write | `text`*（≤8000 字）、`kind`(summary/note/alert，默认 summary)、`roomId`（省略用当前直播间） | 把一条解读写入当前直播间（或指定房间）的 AI 页，并实时推送到弹幕窗「AI」标签页；配合 `feed` 使用：取窗口 → 生成解读 → 写回 |
 
 ### room
@@ -197,9 +197,7 @@ DeskRadio（工位电台）的「AI 接入」启动的本地 MCP server 把应�
 
 ### memory
 
-房间 / 全局两级 Markdown 记忆，每个范围最多 8000 字。`watch_start` 会自动附带房间与全局记忆的摘要（房间 800 字、全局 400 字），完整内容用 `get`。
-
-另含 AI 提示词（全局与按直播间即 UP 主，各最多 4000 字，默认均为空）：`live feed` 与内置解读都会把两份提示词一起交给 AI；AI 可在总结后用 `prompt_set` 更新，后续解读自动生效。
+房间 / 全局两级 Markdown 记忆，每个范围最多 8000 字，同时也是 AI 的提示词（同一份内容，默认均为空）：`live feed` 与内置解读都会把全局与当前房间（UP 主）的记忆一起交给 AI；AI 可在总结后用 `set` / `append` 更新，后续解读自动生效。`watch_start` 会自动附带房间与全局记忆的摘要（房间 800 字、全局 400 字），完整内容用 `get`。
 
 | action | 风险 | 参数 | 说明 |
 | --- | --- | --- | --- |
@@ -208,9 +206,6 @@ DeskRadio（工位电台）的「AI 接入」启动的本地 MCP server 把应�
 | `append` | write | `scope`*、`roomId`、`content`* | 追加一段，不覆盖旧内容 |
 | `list` | read | — | 全部记忆的摘要（字数、更新时间、前 80 字） |
 | `delete` | destructive | `scope`*、`roomId` | 删除记忆，不可逆 |
-| `prompt_get` | read | `scope`*(global/room)、`roomId`（scope=room 必填） | 读取提示词，返回 `found/content/chars/updatedAt` |
-| `prompt_set` | write | `scope`*、`roomId`、`content`*（空串清空） | 覆盖写入提示词（≤4000 字），广播 `ai-prompt-changed` |
-| `prompt_list` | read | — | 列出全部提示词（字数、更新时间） |
 
 > `roomId` 用真实房间号（`room_get` 的返回值）。
 

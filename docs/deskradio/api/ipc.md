@@ -299,8 +299,6 @@ const settings = await tauriCommands.settings.get()
 | `ai_mcp_regenerate_token` | — | `string` | 重新生成 token，旧 token 立即失效 |
 | `ai_insights_list` | `roomId` | `AiInsight[]` | 读取某直播间的 AI 实时解读（最新在前；内存中每房间保留最近 50 条） |
 | `ai_insights_clear` | `roomId` | `void` | 清空某直播间的解读记录 |
-| `ai_prompt_get` | `scope, roomId?` | `PromptEntry \| null` | 读取全局或直播间（UP 主）提示词 |
-| `ai_prompt_set` | `scope, roomId?, content` | `PromptEntry` | 覆盖写入提示词（最多 4000 字；空串清空），广播 `ai-prompt-changed` |
 | `ai_internal_config_get` | — | `InternalAiConfig` | 读取内置解读配置（接口地址 / API Key / 模型 / 输入模式 / 间隔） |
 | `ai_internal_config_set` | `config` | `InternalAiConfig` | 保存并规整内置解读配置（间隔限制 10–600 秒） |
 | `ai_internal_status` | — | `InternalAiStatus` | 内置解读运行状态（`lastRunAt` / `lastError` / `lastRoomId`） |
