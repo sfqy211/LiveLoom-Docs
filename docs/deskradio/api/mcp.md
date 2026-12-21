@@ -118,7 +118,7 @@ DeskRadio（工位电台）的「AI 接入」启动的本地 MCP server 把应�
 | `watch_status` | read | `sessionId`* | 会话健康度：缓冲、已收/丢弃、连接、重连、结束原因 |
 | `watch_stop` | write | `sessionId`*、`remove`(默认 false) | 停止采集；默认保留缓冲供继续 collect |
 | `watch_list` | read | — | 列出全部会话（含已结束、保留期内） |
-| `feed` | read | `windowSeconds`(5-600, 默认 60)、`includeTranscript`(默认 false)、`includeFrame`(默认 false)、`frameMaxWidth`(320-1920, 默认 1280)、`fallbackToKeyframe`(默认 true) | 当前直播间最近窗口的 AI 解读输入：相同正文弹幕合并计数、纯表情按表情合并计数、礼物/SC/舰长汇总、进场只给次数，**不包含任何用户身份（uid / 用户名 / 头像均已移除）**；同时返回 `memory`（`global` 与 `room` 的提示词与记忆）、`recentInsights`（最近几条解读）与指标。默认只含弹幕，`includeTranscript=true` 时附带语音字幕（需 STT 运行）。`includeFrame=true` 时使用与 `get_frame` 相同的抓帧管线抓取当前画面：成功则在同一工具结果追加 JPEG `image` content，并在 `frame` 字段给出 `roomId`/`roomTitle`/`source`(live/keyframe)/`mimeType`/`width`/`height`/`capturedAt`/`ageSecs`/`stale`/`note`（实时失败回退关键帧时另带 `liveCaptureError`）；抓帧失败（虚拟直播间、无视频流、窗口隐藏超时等）不阻断 feed，仍返回纯文本结果且 `frame` 为 `{requested:true, available:false, error}`、无图片 content。`get_frame` 仍是快捷的独立抓帧工具 |
+| `feed` | read | `windowSeconds`(5-600, 默认 60)、`includeTranscript`(默认 false)、`includeFrame`(默认 false)、`frameMaxWidth`(320-1920, 默认 1280)、`fallbackToKeyframe`(默认 true) | 当前直播间最近窗口的 AI 解读输入：相同正文弹幕合并计数、纯表情按表情合并计数、礼物/SC/舰长汇总、进场只给次数，**不包含任何用户身份（uid / 用户名 / 头像均已移除）**；同时返回 `memory`（`global` 与 `room` 的提示词与记忆，同一份内容，可基于稳定证据更新并修订过时内容）、`recentInsights`（最近几条解读）与指标。默认只含弹幕，`includeTranscript=true` 时附带语音字幕（需 STT 运行）。`includeFrame=true` 时使用与 `get_frame` 相同的抓帧管线抓取当前画面：成功则在同一工具结果追加 JPEG `image` content，并在 `frame` 字段给出 `roomId`/`roomTitle`/`source`(live/keyframe)/`mimeType`/`width`/`height`/`capturedAt`/`ageSecs`/`stale`/`note`（实时失败回退关键帧时另带 `liveCaptureError`）；抓帧失败（虚拟直播间、无视频流、窗口隐藏超时等）不阻断 feed，仍返回纯文本结果且 `frame` 为 `{requested:true, available:false, error}`、无图片 content。`get_frame` 仍是快捷的独立抓帧工具 |
 | `insight_push` | write | `text`*（≤8000 字）、`kind`(summary/note/alert，默认 summary)、`roomId`（省略用当前直播间） | 把一条解读写入当前直播间（或指定房间）的 AI 页，并实时推送到弹幕窗「AI」标签页；配合 `feed` 使用：取窗口 → 生成解读 → 写回 |
 
 ### room
@@ -197,7 +197,7 @@ DeskRadio（工位电台）的「AI 接入」启动的本地 MCP server 把应�
 
 ### memory
 
-房间 / 全局两级 Markdown 记忆，每个范围最多 8000 字，同时也是 AI 的提示词（同一份内容，默认均为空）：`live feed` 与内置解读都会把全局与当前房间（UP 主）的记忆一起交给 AI；AI 可在总结后用 `set` / `append` 更新，后续解读自动生效。`watch_start` 会自动附带房间与全局记忆的摘要（房间 800 字、全局 400 字），完整内容用 `get`。
+房间 / 全局两级 Markdown 记忆，每个范围最多 8000 字，同时也是 AI 的提示词（同一份内容，默认均为空）：`live feed` 与内置解读都会把全局与当前房间（UP 主）的记忆一起交给 AI；记忆是可持续编辑的草稿，AI 可在总结后基于稳定证据用 `set` / `append` 更新并修订过时内容，后续解读自动生效。`watch_start` 会自动附带房间与全局记忆的摘要（房间 800 字、全局 400 字），完整内容用 `get`。
 
 | action | 风险 | 参数 | 说明 |
 | --- | --- | --- | --- |

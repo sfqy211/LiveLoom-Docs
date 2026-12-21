@@ -299,6 +299,7 @@ const settings = await tauriCommands.settings.get()
 | `ai_mcp_regenerate_token` | — | `string` | 重新生成 token，旧 token 立即失效 |
 | `ai_insights_list` | `roomId` | `AiInsight[]` | 读取某直播间的 AI 实时解读（最新在前；内存中每房间保留最近 50 条） |
 | `ai_insights_clear` | `roomId` | `void` | 清空某直播间的解读记录 |
-| `ai_internal_config_get` | — | `InternalAiConfig` | 读取内置解读配置（`enabled` / `baseUrl` / `apiKey` / `model` / `inputMode` / `intervalSeconds` / `includeFrame`；`includeFrame` 默认 false，开启后每次解读附带当前画面帧） |
-| `ai_internal_config_set` | `config` | `InternalAiConfig` | 保存并规整内置解读配置（间隔限制 10–600 秒；`includeFrame` 默认 false） |
+| `ai_internal_config_get` | — | `InternalAiConfig` | 读取内置解读配置（`enabled` / `baseUrl` / `apiKey` / `model` / `inputMode` / `intervalSeconds` / `includeFrame` / `systemPrompt`；`includeFrame` 默认 false，开启后每次解读附带当前画面帧；`systemPrompt` 为可编辑的内置解读提示词，默认空串表示使用内置默认提示词，去除首尾空白后最多 8000 字符） |
+| `ai_internal_config_set` | `config` | `InternalAiConfig` | 保存并规整内置解读配置（间隔限制 10–600 秒；`includeFrame` 默认 false；`systemPrompt` 去除首尾空白并限制最多 8000 字符，超出会截断，空串表示使用默认提示词） |
+| `ai_internal_default_prompt` | — | `string` | 返回内置解读默认的可编辑提示词文本 |
 | `ai_internal_status` | — | `InternalAiStatus` | 内置解读运行状态（`lastRunAt` / `lastError` / `lastRoomId`） |
