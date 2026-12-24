@@ -63,6 +63,7 @@ const settings = await tauriCommands.settings.get()
 | `get_danmaku_input_only` | — | `boolean` | 弹幕窗是否处于仅输入框模式 |
 | `set_danmaku_input_only` | `enabled` | `boolean` | 进出仅输入框模式（Rust 侧改尺寸/位置） |
 | `set_danmaku_input_only_emotes` | `open` | `boolean` | 紧凑模式下临时展开/收起表情面板 |
+| `set_danmaku_glass` | `enabled: boolean`、`refresh?: boolean` | `boolean` | 仅直播和视频弹幕窗可调用。启停 Windows 系统毛玻璃，`refresh` 在换景后先清除旧材质再启用。成功启用返回 `true`，已关闭、不可用或调用失败返回 `false` |
 | `sample_background_grid` | — | `{ columns: number, rows: number, rgb: number[] } \| null` | Windows 直播或视频弹幕窗下方的颜色网格，最多 64 × 64 格。`rgb` 从左上角开始逐行存放每格的 R、G、B，每通道 0–255。未开启、窗口隐藏、采样失败或平台不支持时返回 `null` |
 | `is_mock_enabled` | — | `boolean` | 是否启用了虚拟直播间 |
 
