@@ -102,7 +102,7 @@ src-tauri/
 │   ├── window_dock.rs      # 贴边吸附收起
 │   ├── window_state.rs     # 弹幕窗口几何持久化
 │   ├── window_stealth.rs   # 隐身模式
-│   ├── screen_luminance.rs # 背景亮度采样
+│   ├── screen_luminance.rs # 窗口下方的分区颜色采样
 │   ├── focus.rs            # 前台窗口焦点保存/恢复
 │   ├── lib.rs              # 应用入口 + AppState + 插件/事件注册
 │   └── main.rs             # 可执行入口

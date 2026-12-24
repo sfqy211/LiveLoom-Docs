@@ -63,7 +63,7 @@ const settings = await tauriCommands.settings.get()
 | `get_danmaku_input_only` | — | `boolean` | 弹幕窗是否处于仅输入框模式 |
 | `set_danmaku_input_only` | `enabled` | `boolean` | 进出仅输入框模式（Rust 侧改尺寸/位置） |
 | `set_danmaku_input_only_emotes` | `open` | `boolean` | 紧凑模式下临时展开/收起表情面板 |
-| `sample_background_luminance` | — | `number \| null` | 采样当前调用窗口四周的屏幕平均亮度 0.0–1.0，直播与视频弹幕窗口分别跟随各自位置的背景 |
+| `sample_background_grid` | — | `{ columns: number, rows: number, rgb: number[] } \| null` | Windows 直播或视频弹幕窗下方的颜色网格，最多 64 × 64 格。`rgb` 从左上角开始逐行存放每格的 R、G、B，每通道 0–255。未开启、窗口隐藏、采样失败或平台不支持时返回 `null` |
 | `is_mock_enabled` | — | `boolean` | 是否启用了虚拟直播间 |
 
 ## 弹幕命令 (`danmaku`)
@@ -143,7 +143,7 @@ const settings = await tauriCommands.settings.get()
 
 视频窗口仅特有外观（字幕区域比例、自动跟随、行内时间）通过 `load_selections` / `save_selections` 保存到 `videoDanmakuAppearance`；背景不透明度（`appearance.opacity`）与字号（`appearance.fontSize`，字幕与弹幕共用同一项，与直播弹幕窗相同）使用全局设置，不单独存储。
 
-主题模式、背景亮暗跟随、强调色与标题栏按钮复用 `settings.appearance`。深浅主题预设和字体复用 `settings.visual`。视频窗口的旧外观数据缺少字号或不透明度时，从已有设置补齐默认值。
+主题模式、跟随背景、强调色与标题栏按钮复用 `settings.appearance`。深浅主题预设和字体复用 `settings.visual`。视频窗口的旧外观数据缺少字号或不透明度时，从已有设置补齐默认值。
 
 ## 全屏弹幕输入 (`fullscreenInput`)
 

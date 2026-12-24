@@ -52,6 +52,16 @@ flowchart TD
 
 两个弹幕窗只是本组件的消费方：内容区（直播三栏 / 视频双时间线）、音频源（本地拉流 / 远端控制主窗播放器）与退出逻辑由页面注入。`components/danmaku/WindowSplitter` 是可复用的上下分栏拖拽原语。
 
+### 背景与文字的分区配色
+
+直播和视频窗口共用 `lib/adaptive`。窗口负责提供画布，采样、颜色计算、布局测量各有独立的生命周期。
+
+1. `runtime.ts` 每次只请求一帧。Windows 采样器在独立线程中排除弹幕窗，返回下方颜色网格。拖动或画面剧烈变化时最快每 120 ms 采样一次，平时约 200 ms，静止后降到 500 ms。窗口隐身或贴边收起时停止采样。平台暂不支持或采样失败时保留最近的颜色，首次成功前沿用用户主题。
+2. `frame.worker.ts` 在取得有效网格后按需启动，调用 `frame.ts` 平滑颜色并生成局部字色图。字色图只记录黑白两种字色，每像素 1 位。工作线程不可用时，页面可以运行同一套计算。
+3. `surface.ts` 更新底图和文字样式，布局变化和滚动时单独校正文字位置。整窗菜单配色仅在明显变化或低频刷新时更新，网格不写入全局设置。
+
+直播字幕由 `LiveCaptions` 按音频进度调度，切换仅输入框模式时保留时间轴。播放器始终挂在同一处，切房或停止后，旧的异步播放请求和播放器回调不再生效。视频弹幕窗继续通过 `VideoWindowBridge` 控制主窗口播放器。
+
 ## Hooks 设计
 
 | Hook | 职责 |
@@ -63,7 +73,11 @@ flowchart TD
 | `useAudioPlayer` | 直播音频播放、重连与音量 |
 | `useSttTranscript` | 字幕缓冲、同步偏移与淡出 |
 | `useTheme` | 主题应用与跟随系统 / 跟随背景 |
-| `useBackgroundTheme` | 轮询屏幕亮度并写入主题覆盖 |
+| `useBackgroundTheme` | 把采样和绘制绑定到窗口可见性、吸附与紧凑模式 |
+| `useLiveSession` | 房间连接、切房、进房上报、直播标题与退出 |
+| `useLivePlayback` | 直播播放、快捷键、自动续播和语音识别联动 |
+| `useLiveDuration` | 状态栏独立查询开播时间并更新时长 |
+| `useLiveEmoticons` | 按房间和账号缓存表情包，按账号管理收藏 |
 | `useTauriEvent` | Tauri 事件监听封装 |
 | `useWindowDock` | 贴边吸附状态同步 |
 | `useDanmakuWindowModes`（文件） | 弹幕小窗窗口级 hooks：`useWindowPinnedLocked`（置顶/锁定）、`useStealthMode`（隐身）、`usePassthroughHitTest`（透传） |
@@ -86,7 +100,7 @@ flowchart TD
 | `auth-store` | 账号列表、当前账号、匿名标记 | 无（凭证在 Rust 侧） |
 | `room-store` | 房间列表、当前房间、视图模式、收藏 | 房间在 SQLite，其余走 selections |
 | `danmaku-store` | 三栏消息、统计计数、连接状态、屏蔽规则 | 无（内存，上限来自设置） |
-| `settings-store` | 全部设置、STT 可用性、背景主题覆盖 | SQLite `app_metadata` |
+| `settings-store` | 全部设置、STT 可用性、当前窗口的背景主题覆盖 | 仅设置写入 SQLite `app_metadata` |
 | `ui-store` | 侧栏宽度 | selections |
 | `video-audio-store` | 播放队列、当前曲目、播放模式、进度 | 无（单例 `<audio>`，会话内） |
 

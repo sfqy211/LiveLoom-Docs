@@ -117,7 +117,7 @@ graph TB
 | `window_stealth.rs` | 隐身：光标轮询 + 点击穿透 + 显隐滞后 |
 | `window_state.rs` | 弹幕窗口几何持久化（位置物理像素、尺寸逻辑像素、整对校验、屏内校验） |
 | `shortcuts.rs` | 全局快捷键注册与动作分发 |
-| `screen_luminance.rs` | GDI 截屏采样背景平均亮度（供「跟随背景亮暗」） |
+| `screen_luminance.rs` | Windows 放大镜控件在采样时排除弹幕窗自身，按客户区位置分格计算 RGB 均值 |
 | `focus.rs` | 唤起前记录前台窗口，隐藏时恢复焦点 |
 
 ### 存储层
