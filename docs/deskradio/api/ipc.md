@@ -300,6 +300,7 @@ const settings = await tauriCommands.settings.get()
 | `ai_mcp_regenerate_token` | — | `string` | 重新生成 token，旧 token 立即失效 |
 | `ai_insights_list` | `roomId` | `AiInsight[]` | 读取某直播间的 AI 实时解读（最新在前；内存中每房间保留最近 50 条） |
 | `ai_insights_clear` | `roomId` | `void` | 清空某直播间的解读记录 |
+| `ai_ask` | `roomId, question, history: { question: string, answer: string }[]` | `string` | 通过已保存的内置模型回答当前房间的问题。问题最多 512 个 UTF-16 编码单元，历史按从旧到新传入，取最近四轮。附带最近 120 秒直播片段和最近解读，按设置使用字幕和画面。直接返回纯文本回答，独立于自动解读开关与调度 |
 | `ai_internal_config_get` | — | `InternalAiConfig` | 读取 `enabled` / `baseUrl` / `apiKey` / `model` / `inputMode` / `intervalSeconds` / `smartTrigger` / `minDanmaku` / `maxDanmaku` / `includeFrame` / `systemPrompt` / `thinkingLevel` / `promptCache`。智能触发默认开启，最低 5 条、上限 80 条，关闭后按固定间隔解读 |
 | `ai_internal_config_set` | `config` | `InternalAiConfig` | 保存并规整配置。间隔 10–600 秒，弹幕阈值 1–2000，上限至少等于最低条数。`includeFrame` 默认 false，`systemPrompt` 去除首尾空白并截断到 8000 字符，空串使用默认提示词 |
 | `ai_internal_default_prompt` | — | `string` | 返回内置解读默认的可编辑提示词文本 |
