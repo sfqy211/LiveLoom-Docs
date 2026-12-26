@@ -41,6 +41,8 @@ const settings = await tauriCommands.settings.get()
 | `add_room` | `roomId` | `RoomInfo` | 添加房间并落库 |
 | `remove_room` | `roomId` | `void` | 移除房间 |
 | `get_room_info` | `roomId` | `RoomInfo` | 获取房间信息 |
+| `capture_live_snapshot` | `roomId` | `LiveSnapshot` | 手动抓帧，实时抓取失败时回退至 B 站快照。返回 `roomId`、`source`（live 或 keyframe）、`capturedAt`（Unix 秒或 null）、`imageBase64`（JPEG 的纯 base64） |
+| `copy_live_snapshot` | `imageBase64` | `void` | 解码预览对应的 JPEG，以图片格式写入系统剪贴板 |
 | `get_rooms` | — | `Room[]` | 获取房间列表（`state` 命名空间也封装了一份） |
 | `get_live_time` | `roomId` | `number \| null` | 获取开播时间戳 |
 | `reorder_rooms` | `roomIds` | `void` | 拖拽排序（按完整显示顺序重排） |
