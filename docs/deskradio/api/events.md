@@ -172,7 +172,7 @@ interface WsHeartbeatPayload {
 
 ### `stt-transcript`
 
-字幕更新。
+每次直播字幕定稿后发送一条事件，`isFinal` 固定为 `true`。弹幕窗与 AI 读取同一份文字。歌声检测命中时，`text` 首尾会加 `♪`。歌声也可能来自背景播放。
 
 ```typescript
 interface SttTranscript {
@@ -180,6 +180,11 @@ interface SttTranscript {
   isFinal: boolean
   /** 音频流内时间戳（毫秒，自当前 tee 连接起点起算），用于与播放进度对齐 */
   audioTsMs: number
+  /** 同一音频时间轴上的句首、句尾，用于预缓冲后的显示调度 */
+  startMs?: number
+  endMs?: number
+  /** 从当前音频连接起点开始识别。半途启用时为 false */
+  fromStreamStart: boolean
   /** 时间轴世代：tee 连接切换时递增，变化即需重新锚定 */
   epoch: number
 }

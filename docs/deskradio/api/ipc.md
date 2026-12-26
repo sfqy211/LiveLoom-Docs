@@ -236,7 +236,7 @@ const settings = await tauriCommands.settings.get()
 | `set_stt_model_dir` | `dir?` | `void` | 设置自定义模型目录；不传或空串恢复默认。目录不存在时自动创建，STT 运行中会先停止 |
 | `list_stt_models` | — | `string[]` | 列出可用模型目录 |
 | `open_stt_model_dir` | — | `void` | 在文件管理器中打开模型目录 |
-| `list_available_stt_models` | — | `SttCatalogEntry[]` | 精选可下载模型目录（内置清单，仅含当前管线可加载的流式模型） |
+| `list_available_stt_models` | — | `SttCatalogEntry[]` | 精选可下载模型目录（内置清单，包含流式与离线模型，推荐 X-ASR 480ms INT8） |
 | `get_stt_model_download_status` | — | `string \| null` | 进行中的下载任务模型 id，无任务返回 null |
 | `start_stt_model_download` | `modelId` | `void` | 开始下载精选模型（单并发，镜像优先自动回退直连，完成后自动解压安装） |
 | `cancel_stt_model_download` | `modelId` | `void` | 取消进行中的模型下载 |
@@ -308,4 +308,4 @@ const settings = await tauriCommands.settings.get()
 | `ai_internal_config_set` | `config` | `InternalAiConfig` | 保存并规整配置。间隔 10–600 秒，弹幕阈值 1–2000，上限至少等于最低条数。`includeFrame` 默认 false，`systemPrompt` 去除首尾空白并截断到 8000 字符，空串使用默认提示词 |
 | `ai_internal_default_prompt` | — | `string` | 返回内置解读默认的可编辑提示词文本 |
 | `ai_internal_test` | `config` | `InternalAiTestResult` | 使用传入的当前表单配置发送一次最小聊天请求测试内置 AI 是否可用（不保存配置、不要求 enable；返回 `model` / `reply` / `latencyMs`，失败返回错误） |
-| `ai_internal_status` | — | `InternalAiStatus` | 返回 `lastRunAt` / `lastError` / `lastRoomId` / 可选 `lastUsage` / `pendingDanmaku`（智能触发累计条数，未计数时为 null）/ `lastTrigger`（interval、limit、peak、end 或 null） |
+| `ai_internal_status` | — | `InternalAiStatus` | 返回 `lastRunAt` / `lastError` / `lastRoomId` / 可选 `lastUsage` / `pendingDanmaku`（智能触发累计条数，未计数时为 null）/ `lastTrigger`（interval、speech、limit、peak、end 或 null）/ `lastTranscriptCount`（上次成功解读使用的新增定稿段数，未使用语音模式时为 null） |
