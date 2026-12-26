@@ -300,8 +300,8 @@ const settings = await tauriCommands.settings.get()
 | `ai_mcp_regenerate_token` | — | `string` | 重新生成 token，旧 token 立即失效 |
 | `ai_insights_list` | `roomId` | `AiInsight[]` | 读取某直播间的 AI 实时解读（最新在前；内存中每房间保留最近 50 条） |
 | `ai_insights_clear` | `roomId` | `void` | 清空某直播间的解读记录 |
-| `ai_internal_config_get` | — | `InternalAiConfig` | 读取内置解读配置（`enabled` / `baseUrl` / `apiKey` / `model` / `inputMode` / `intervalSeconds` / `includeFrame` / `systemPrompt`；`includeFrame` 默认 false，开启后每次解读附带当前画面帧；`systemPrompt` 为可编辑的内置解读提示词，默认空串表示使用内置默认提示词，去除首尾空白后最多 8000 字符） |
-| `ai_internal_config_set` | `config` | `InternalAiConfig` | 保存并规整内置解读配置（间隔限制 10–600 秒；`includeFrame` 默认 false；`systemPrompt` 去除首尾空白并限制最多 8000 字符，超出会截断，空串表示使用默认提示词） |
+| `ai_internal_config_get` | — | `InternalAiConfig` | 读取 `enabled` / `baseUrl` / `apiKey` / `model` / `inputMode` / `intervalSeconds` / `smartTrigger` / `minDanmaku` / `maxDanmaku` / `includeFrame` / `systemPrompt` / `thinkingLevel` / `promptCache`。智能触发默认开启，最低 5 条、上限 80 条，关闭后按固定间隔解读 |
+| `ai_internal_config_set` | `config` | `InternalAiConfig` | 保存并规整配置。间隔 10–600 秒，弹幕阈值 1–2000，上限至少等于最低条数。`includeFrame` 默认 false，`systemPrompt` 去除首尾空白并截断到 8000 字符，空串使用默认提示词 |
 | `ai_internal_default_prompt` | — | `string` | 返回内置解读默认的可编辑提示词文本 |
 | `ai_internal_test` | `config` | `InternalAiTestResult` | 使用传入的当前表单配置发送一次最小聊天请求测试内置 AI 是否可用（不保存配置、不要求 enable；返回 `model` / `reply` / `latencyMs`，失败返回错误） |
-| `ai_internal_status` | — | `InternalAiStatus` | 内置解读运行状态（`lastRunAt` / `lastError` / `lastRoomId`） |
+| `ai_internal_status` | — | `InternalAiStatus` | 返回 `lastRunAt` / `lastError` / `lastRoomId` / 可选 `lastUsage` / `pendingDanmaku`（智能触发累计条数，未计数时为 null）/ `lastTrigger`（interval、limit、peak、end 或 null） |

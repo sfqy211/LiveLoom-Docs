@@ -234,7 +234,7 @@ interface SttModelDownloadEvent {
 | `ai-permission-changed` | `"confirmAll" \| "autonomous" \| "full"` | 权限模式变更，界面同步按钮状态 |
 | `ai-navigate` | `{ path }` | 请求主窗口跳到指定路由（如 `/listen/video/{bvid}` 打开视频播放页） |
 | `live-frame-request` | `{ requestId, proxyUrl, maxWidth, timeoutMs }` | Rust → 弹幕窗（没有弹幕窗时发主窗）：`live.get_frame`、`live.feed`（`includeFrame:true`）或内置解读附带画面帧时请求前端用隐藏 video 抓一帧；失败经 `ai_live_frame_failed` 回传，成功经 `ai_submit_live_frame` 回传 |
-| `ai-insight` | `AiInsight`（`id, roomId, createdAt, kind, text, source, model?`） | Rust → 弹幕窗：新增一条 AI 实时解读（内置解读或 MCP 推送），推送到「AI」标签页 |
+| `ai-insight` | `AiInsight`（`id, roomId, createdAt, updatedAt?, kind, text, source, model?`） | Rust → 弹幕窗。新 ID 在「AI」标签页顶部插入卡片，相同 ID 原位更新完整正文。`createdAt` 为创建时间，`updatedAt` 为最近修订时间，均为 Unix 秒 |
 | `ai-memory-changed` | `{ scope, roomId, updatedAt }` | Rust → 前端：全局或直播间（UP 主）的提示词与记忆被修改（MCP 或内置解读更新） |
 
 `ai-confirm-request` 的 `id` 是关联键：Rust 侧等待用户决定，超时（55 秒）后该 id
