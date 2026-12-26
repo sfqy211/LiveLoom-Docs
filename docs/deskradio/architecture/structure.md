@@ -145,7 +145,7 @@ src-tauri/
 | 直播音频 | `src/hooks/useAudioPlayer.ts` | mpegts.js 播放与重连 |
 | 听视频 | `src/stores/video-audio-store.ts` | 单例 `<audio>` 队列播放 |
 | 语音转字幕 | `src/hooks/useSttTranscript.ts` | 字幕缓冲与同步偏移 |
-| 背景跟随 | `src/hooks/useBackgroundTheme.ts` | 轮询亮度并覆盖主题 |
+| 背景跟随 | `src/hooks/useDockSurface.ts` | 轮询亮度并覆盖主题 |
 | 吸附 | `src/hooks/useWindowDock.ts` | 订阅 `dock-changed`，驱动收起条 |
 | 图片代理 | `src/hooks/useProxyImage.ts` | L1 内存缓存 + L2 SQLite |
 | B 站协议 | `src-tauri/src/bili/` | API、WebSocket、WBI 签名、protobuf |
