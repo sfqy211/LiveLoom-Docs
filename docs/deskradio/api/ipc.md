@@ -170,7 +170,7 @@ const settings = await tauriCommands.settings.get()
 | `is_stt_available` | — | `boolean` | STT 是否可用（当前恒为 `true`） |
 | `get_shortcut_errors` | — | `string[]` | 最近一次全局快捷键注册失败清单 |
 
-`Settings.stt` 中的 `customModelDir: string \| null` 记录自定义模型目录（空 = 默认 `{appDataDir}/models/stt`），由 `set_stt_model_dir` 写入。
+`Settings.stt` 中的 `customModelDir: string \| null` 记录自定义模型目录（空 = 默认 `{appDataDir}/models/stt`），由 `set_stt_model_dir` 写入。`xAsrHotwords: string[]` 保存 X-ASR 自定义中文热词，默认空数组。通过 `update_settings` 修改时，运行中的中文增强直播识别器会重新加载。
 
 `Settings.locale` 是已保存的界面语言。旧数据库缺少该值或值无法识别时，`get_settings` 返回 `"zh-CN"`。调用 `set_locale` 时，不支持的语言返回 `INVALID_LOCALE`，落盘失败返回 `LOCALE_SAVE_FAILED`。
 
@@ -231,17 +231,18 @@ const settings = await tauriCommands.settings.get()
 | --- | --- | --- | --- |
 | `start_stt` | — | `void` | 开始语音识别 |
 | `stop_stt` | — | `void` | 停止语音识别 |
-| `switch_stt_model` | `modelId` | `void` | 切换模型 |
+| `switch_stt_model` | `modelId` | `void` | 切换到已安装的三款内置模型之一，旧版当前模型可以继续使用 |
 | `get_stt_model_dir` | — | `string` | 模型目录路径 |
 | `set_stt_model_dir` | `dir?` | `void` | 设置自定义模型目录；不传或空串恢复默认。目录不存在时自动创建，STT 运行中会先停止 |
 | `list_stt_models` | — | `string[]` | 列出可用模型目录 |
 | `open_stt_model_dir` | — | `void` | 在文件管理器中打开模型目录 |
-| `list_available_stt_models` | — | `SttCatalogEntry[]` | 精选可下载模型目录（内置清单，包含流式与离线模型，推荐 X-ASR 480ms INT8） |
+| `list_available_stt_models` | — | `SttCatalogEntry[]` | 综合、中文增强与低占用三种模式的下载清单 |
+| `get_x_asr_hotword_info` | — | `{ characters: string[], builtin: string[] }` | 从已安装的 X-ASR 读取可用单字与内置热词 |
 | `get_stt_model_download_status` | — | `string \| null` | 进行中的下载任务模型 id，无任务返回 null |
 | `start_stt_model_download` | `modelId` | `void` | 开始下载精选模型（单并发，镜像优先自动回退直连，完成后自动解压安装） |
 | `cancel_stt_model_download` | `modelId` | `void` | 取消进行中的模型下载 |
 
-`SttCatalogEntry`：`{ id, filename, sizeBytes, description }`，`id` 即安装后的模型子目录名。
+`SttCatalogEntry`：`{ id, filename, sizeBytes, mode, description, group, kind }`，`id` 即安装后的模型子目录名。`mode` 分别为 `general`、`chinese`、`lite`。
 
 ## 快捷消息命令 (`messageTemplate`)
 
