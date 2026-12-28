@@ -241,6 +241,7 @@ interface SttModelDownloadEvent {
 | `live-frame-request` | `{ requestId, proxyUrl, maxWidth, timeoutMs }` | Rust → 弹幕窗（没有弹幕窗时发主窗）。手动查看直播画面、`live.get_frame`、`live.feed`（`includeFrame:true`）和附带画面的内置解读或提问共用此事件，由前端隐藏 video 抓一帧，失败经 `ai_live_frame_failed` 回传，成功经 `ai_submit_live_frame` 回传 |
 | `ai-insight` | `AiInsight`（`id, roomId, createdAt, updatedAt?, kind, text, source, model?`） | Rust → 弹幕窗。新 ID 在「AI」标签页顶部插入卡片，相同 ID 原位更新完整正文。`createdAt` 为创建时间，`updatedAt` 为最近修订时间，均为 Unix 秒 |
 | `ai-memory-changed` | `{ scope, roomId, updatedAt }` | Rust → 前端：全局或直播间（UP 主）的提示词与记忆被修改（MCP 或内置解读更新） |
+| `ai-internal-availability` | `{ available, enabled, model }` | Rust → 前端：内置 AI 配置保存后广播，弹幕页 AI 面板与提问框同步可用/不可用状态 |
 
 `ai-confirm-request` 的 `id` 是关联键：Rust 侧等待用户决定，超时（55 秒）后该 id
 失效，`ai_confirm_response` 会返回 `false`。

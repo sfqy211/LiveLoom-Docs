@@ -306,7 +306,9 @@ const settings = await tauriCommands.settings.get()
 | `ai_insights_clear` | `roomId` | `void` | 清空某直播间的解读记录 |
 | `ai_ask` | `roomId, question, history: { question: string, answer: string }[]` | `string` | 通过已保存的内置模型回答当前房间的问题。问题最多 512 个 UTF-16 编码单元，历史按从旧到新传入，取最近四轮。附带最近 120 秒直播片段和最近解读，按设置使用字幕和画面。直接返回纯文本回答，独立于自动解读开关与调度 |
 | `ai_internal_config_get` | — | `InternalAiConfig` | 读取 `enabled` / `baseUrl` / `apiKey` / `model` / `inputMode` / `intervalSeconds` / `smartTrigger` / `minDanmaku` / `maxDanmaku` / `includeFrame` / `systemPrompt` / `thinkingLevel` / `promptCache`。智能触发默认开启，最低 5 条、上限 80 条，关闭后按固定间隔解读 |
-| `ai_internal_config_set` | `config` | `InternalAiConfig` | 保存并规整配置。间隔 10–600 秒，弹幕阈值 1–2000，上限至少等于最低条数。`includeFrame` 默认 false，`systemPrompt` 去除首尾空白并截断到 8000 字符，空串使用默认提示词 |
+| `ai_internal_config_set` | `config` | `InternalAiConfig` | 保存并规整配置，并广播 `ai-internal-availability`。间隔 10–600 秒，弹幕阈值 1–2000，上限至少等于最低条数。`includeFrame` 默认 false，`systemPrompt` 去除首尾空白并截断到 8000 字符，空串使用默认提示词 |
 | `ai_internal_default_prompt` | — | `string` | 返回内置解读默认的可编辑提示词文本 |
 | `ai_internal_test` | `config` | `InternalAiTestResult` | 使用传入的当前表单配置发送一次最小聊天请求测试内置 AI 是否可用（不保存配置、不要求 enable；返回 `model` / `reply` / `latencyMs`，失败返回错误） |
+| `ai_internal_availability` | — | `InternalAiAvailability` | 返回已保存配置的 `available`（`baseUrl` 与 `model` 均非空）、`enabled`、`model`；弹幕页 AI 面板据此显示「当前 AI 功能不可用」 |
+| `ai_internal_models` | `config` | `string[]` | 用当前表单配置（不保存）拉取模型列表：按 `/v1/models`、`/models` 等候选路径尝试，兼容 OpenAI `data[].id` 与 `models[].slug` 形态，过滤非对话模型并排序去重 |
 | `ai_internal_status` | — | `InternalAiStatus` | 返回 `lastRunAt` / `lastError` / `lastRoomId` / 可选 `lastUsage` / `pendingDanmaku`（智能触发累计条数，未计数时为 null）/ `lastTrigger`（interval、speech、limit、peak、end 或 null）/ `lastTranscriptCount`（上次成功解读使用的新增定稿段数，未使用语音模式时为 null） |
