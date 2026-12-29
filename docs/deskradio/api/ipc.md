@@ -153,8 +153,10 @@ const settings = await tauriCommands.settings.get()
 
 | 命令 | 参数 | 返回值 | 说明 |
 |---|---|---|---|
+| `can_begin_fullscreen_input` | `request` | `boolean` | 无副作用预检：当前前台是否为可接管的其他进程全屏窗口，且没有进行中的输入层；前端据此决定是否隐藏原输入框 |
 | `begin_fullscreen_input` | `request` | `{ text: string, send: boolean } \| null` | 由直播或视频弹幕窗发起。Windows 同屏全屏时打开临时输入层并等待输入结束。返回 `null` 时使用原输入框 |
 | `ready_fullscreen_input` | `id` | `boolean` | 临时输入层的编辑器就绪，返回是否取得了焦点 |
+| `update_fullscreen_input_draft` | `id, draft` | `boolean` | 透明输入层把当前草稿与滚动位置实时同步给来源弹幕窗；`draft` 为 `{ text, scrollTop, scrollLeft, selectionStart, selectionEnd }` |
 | `finish_fullscreen_input` | `id, result` | `void` | 临时输入层返回草稿和发送意图，由来源窗口执行发送 |
 | `cancel_fullscreen_input` | — | `void` | 来源窗口取消当前输入会话 |
 

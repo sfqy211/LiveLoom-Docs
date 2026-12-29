@@ -151,6 +151,7 @@ interface WsHeartbeatPayload {
 | `danmaku-input-only` | `boolean` | 仅输入框模式开关结果 |
 | `danmaku-input-only-emotes` | `boolean` | 紧凑模式下表情面板展开/收起 |
 | `danmaku-stealth` | `{ label, visible, enabled }` | 隐身状态变化 |
+| `fullscreen-input-draft` | `{ text, scrollTop, scrollLeft, selectionStart, selectionEnd }` | 全屏透明输入层实时同步草稿、滚动与选区，来源弹幕窗据此更新原输入框文字和光标 |
 | `dock-changed` | `{ label, phase, side? }` | 吸附状态变化；`phase` = `collapsed` / `expanded` / `collapsing`，`side` = `left` / `right` / `top` |
 
 ## 账号事件
@@ -269,6 +270,7 @@ interface SttModelDownloadEvent {
 | `danmaku-entered` / `room-exited` | Rust → 主窗口 | `commands/room.rs`、`lib.rs` |
 | `dock-changed` | Rust → 前端 | `window_dock.rs` |
 | `danmaku-stealth`（载荷带 `label`，直播与视频弹幕窗共用） | Rust → 前端 | `window_stealth.rs` |
+| `fullscreen-input-draft` | Rust → 来源弹幕窗 | `fullscreen_input.rs` |
 | `account-switched` / `account-switch-error` | Rust → 前端 | `commands/auth.rs`、`tray.rs` |
 | `global-shortcut-action` | Rust → 前端 | `shortcuts.rs` |
 | `stt-transcript` / `stt-model-download` | Rust → 前端 | `stt/mod.rs`、`commands/stt_download.rs` |
