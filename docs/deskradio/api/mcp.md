@@ -137,7 +137,7 @@ DeskRadio（工位电台）的「AI 接入」启动的本地 MCP server 把应�
 
 | action | 风险 | 参数 | 说明 |
 | --- | --- | --- | --- |
-| `get_emoticons` | read | `roomId` | 房间表情包（优先本地缓存） |
+| `get_emoticons` | read | `roomId` | 当前发送账号的房间表情包（优先读取该账号在此房间的缓存） |
 | `send` | **costly** | `roomId`、`message`*(≤40 字)、`color`、`mode` | 发送文字弹幕，经发送队列限流 |
 | `send_emoticon` | **costly** | `roomId`、`emoticonUnique`*、`emoticonOptions` | 发送表情弹幕 |
 | `like` | write | `roomId`、`anchorId`、`clickTime`(1-100) | 给直播间点赞；与 IPC 同名，旧名 `clickTimes` 仍兼容 |

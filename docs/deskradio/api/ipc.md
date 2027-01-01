@@ -52,7 +52,7 @@ const settings = await tauriCommands.settings.get()
 | `switch_room` | `roomId` | `void` | 原地切换直播间，emit `room-switched`，不改变窗口可见性 |
 | `exit_room` | `roomId` | `void` | 退出直播间并销毁弹幕窗。由托盘选房打开的窗口退回托盘，其余恢复主窗口 |
 | `room_entry_action` | `roomId` | `void` | 进入直播间上报（设置 `receive.entryAction` 开启时前端调用；失败不阻塞） |
-| `get_emoticons` | `roomId, force?, accountId?` | `EmoticonPackage[]` | 获取表情列表 |
+| `get_emoticons` | `roomId, force?, accountId?` | `EmoticonPackage[]` | 按当前发送账号和直播间获取表情列表，`accountId` 用于核对发送账号。强制刷新只更新该账号在该房间的缓存 |
 | `clear_emoticon_cache` | — | `void` | 清除全部表情缓存 |
 | `clear_room_emoticon_cache` | `roomId` | `void` | 清除指定房间的表情缓存 |
 | `clear_room_specific_emoticons` | — | `void` | 清除房间专属表情 |
@@ -75,9 +75,9 @@ const settings = await tauriCommands.settings.get()
 | 命令 | 参数 | 返回 | 说明 |
 | --- | --- | --- | --- |
 | `send_danmaku` | `roomId, msg, color?, mode?, dmType?` | `BiliResponse` | 发送文字弹幕 |
-| `send_emoticon` | `roomId, emoticonUnique, emoticonOptions?, color?, mode?, dmType?` | `BiliResponse` | 发送表情弹幕 |
+| `send_emoticon` | `roomId, emoticonUnique, emoticonOptions?, color?, mode?, dmType?, accountId?` | `BiliResponse` | 发送表情弹幕，若指定的账号与当前发送账号不符则拒绝发送 |
 | `send_like` | `roomId, anchorId, clickTime` | `BiliResponse` | 发送点赞 |
-| `start_auto_send` | `roomId, entries, intervalMs, timeLimitSecs?` | `void` | 开始循环发送；`entries` 为 `{ message, dmType, emoticonOptions? }[]` |
+| `start_auto_send` | `roomId, entries, intervalMs, timeLimitSecs?, accountId?` | `void` | 开始循环发送。包含表情时核对传入的发送账号。`entries` 为 `{ message, dmType, emoticonOptions? }[]` |
 | `stop_auto_send` | — | `void` | 停止循环发送 |
 | `start_auto_like` | `roomId, anchorId, targetTotal, batchSize, intervalMs` | `void` | 开始自动点赞 |
 | `stop_auto_like` | — | `void` | 停止自动点赞 |

@@ -130,7 +130,7 @@ interface WsHeartbeatPayload {
 | --- | --- | --- |
 | `auto-send-tick` | `{ roomId, message, dmType, index }` | 成功发送一条 |
 | `auto-send-error` | `{ roomId, message, dmType, index, error }` | 某条发送失败 |
-| `auto-send-stopped` | `{ reason }` | 停止；`reason` = `manual` / `error` / `time_limit` |
+| `auto-send-stopped` | `{ reason }` | 停止原因 `reason` 为 `manual` / `error` / `time_limit` / `account_changed`（包含表情的任务在发送账号变更时停止） |
 
 ## 自动点赞事件
 
@@ -158,7 +158,8 @@ interface WsHeartbeatPayload {
 
 | 事件 | 载荷 | 说明 |
 | --- | --- | --- |
-| `account-switched` | `{ accountId, credential }` | 托盘切换账号后广播 |
+| `account-switched` | `{ accountId, credential }` | 主账号切换后广播，同时重置单独指定的发送账号 |
+| `sending-account-switched` | `string \| null` | 发送账号切换后广播账号 ID，移除单独指定的账号后以 `null` 恢复使用观看账号 |
 | `account-switch-error` | `string` | 切换失败的错误信息 |
 
 ## 设置与快捷键
@@ -271,7 +272,7 @@ interface SttModelDownloadEvent {
 | `dock-changed` | Rust → 前端 | `window_dock.rs` |
 | `danmaku-stealth`（载荷带 `label`，直播与视频弹幕窗共用） | Rust → 前端 | `window_stealth.rs` |
 | `fullscreen-input-draft` | Rust → 来源弹幕窗 | `fullscreen_input.rs` |
-| `account-switched` / `account-switch-error` | Rust → 前端 | `commands/auth.rs`、`tray.rs` |
+| `account-switched` / `sending-account-switched` / `account-switch-error` | Rust → 前端 | `commands/auth.rs`、`tray.rs` |
 | `global-shortcut-action` | Rust → 前端 | `shortcuts.rs` |
 | `stt-transcript` / `stt-model-download` | Rust → 前端 | `stt/mod.rs`、`commands/stt_download.rs` |
 | `video-stt` | Rust → 前端 | `commands/video_stt.rs` |
